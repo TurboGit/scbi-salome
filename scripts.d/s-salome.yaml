@@ -12,7 +12,7 @@ functions:
           if depends-kind($M) == default and not is-aggregated($M) and (is-aggregate($M) or not is-meta($M)):
               SREF = $SCBI_BDIR/$M/source-ref
               if is-file($SREF):
-                  awk '{ r = $5; for (i = 6; i <= NF; i++) r = r " " $i; printf "%-25s %-11s %-20s %-9s %s\n", $1, $2, $3, $4, r }' $SREF >> artifacts/source-refs.txt
+                  format-line "%-25s %-11s %-20s %-9s" $SREF >> artifacts/source-refs.txt
   setup-env-salome:
     params:
       - PREFIX
