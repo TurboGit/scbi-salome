@@ -303,7 +303,7 @@ wrapup: |-
                   log 1 salome required tool makeself missing
                   return 1
           #  create the .run auto-installer to be distributed
-          sed "s,__SALOMEVERSION__,$SALOME_PREREQUIS_VERSION,g" $SCBI_PLUGINS/support/install-setup setup
+          edit-file "s,__SALOMEVERSION__,$SALOME_PREREQUIS_VERSION,g" $SCBI_PLUGINS/support/install-setup setup
           copy $SCBI_PLUGINS/support/install-setup-common .
           chmod a+x setup
           copy $SCBI_PLUGINS/support/servers.pvsc .

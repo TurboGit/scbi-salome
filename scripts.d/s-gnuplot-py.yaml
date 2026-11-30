@@ -26,8 +26,8 @@ install: |-
   echo "[easy_install]" > setup.cfg
   echo "index-url = $PYPIURL" >> setup.cfg
   python3 setup.py install --prefix=$PREFIX
-  sed "s/import gp, PlotItems, termdefs, Errors/import gp, PlotItems, termdefs\nimport Gnuplot.Errors as Errors/g" $PREFIX/lib/python$PYTHON_VERSION/site-packages/Gnuplot/_Gnuplot.py
-  sed "s/import gp, utils, Errors/import gp\nimport Gnuplot.Errors as Errors\nimport Gnuplot.utils as utils/g" $PREFIX/lib/python$PYTHON_VERSION/site-packages/Gnuplot/PlotItems.py
-  sed "s/import Gnuplot, utils/import Gnuplot\nimport Gnuplot.utils as utils/g" $PREFIX/lib/python$PYTHON_VERSION/site-packages/Gnuplot/funcutils.py
+  edit-file "s/import gp, PlotItems, termdefs, Errors/import gp, PlotItems, termdefs\nimport Gnuplot.Errors as Errors/g" $PREFIX/lib/python$PYTHON_VERSION/site-packages/Gnuplot/_Gnuplot.py
+  edit-file "s/import gp, utils, Errors/import gp\nimport Gnuplot.Errors as Errors\nimport Gnuplot.utils as utils/g" $PREFIX/lib/python$PYTHON_VERSION/site-packages/Gnuplot/PlotItems.py
+  edit-file "s/import Gnuplot, utils/import Gnuplot\nimport Gnuplot.utils as utils/g" $PREFIX/lib/python$PYTHON_VERSION/site-packages/Gnuplot/funcutils.py
 
 prefix: NONE

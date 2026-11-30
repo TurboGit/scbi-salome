@@ -57,7 +57,7 @@ pre-build: |-
   if $_S1 =~ 5.5.:
       :
   else:
-      sed 's/-fPIC/-fPIC -fpermissive/g' siplib/Makefile
+      edit-file 's/-fPIC/-fPIC -fpermissive/g' siplib/Makefile
 
 build: |-
   _S1 = output-words cat ../source-id
