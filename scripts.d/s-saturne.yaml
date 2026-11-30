@@ -63,7 +63,7 @@ config-options:
 
 pre-config: |-
   _S1 = output-words dirname ${SCBI_MODULES_DIR[s-neptune]}
-  rsync -a $_S1/src/* neptune_cfd
+  sync-tree $_S1/src/* neptune_cfd
   ../src/sbin/bootstrap
 
 config: |-

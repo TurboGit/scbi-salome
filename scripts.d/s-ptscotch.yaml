@@ -27,6 +27,6 @@ env:
   - add-to-var PTSCOTCH_LIBRARIES $PREFIX/lib/libptscotch.a
   - add-to-var PTSCOTCH_ERR_LIBRARIES $PREFIX/lib/libptscotcherr.a
 
-pre-config: sed -e "s%CFLAGS\([[:space:]]*\)=\([[:space:]]*\)\(.*\)%CFLAGS\1=\2-fPIC -DPIC -DINTSIZE64 -DSCOTCH_PTHREAD -I${MPI_INCLUDE_DIR} \3%g" src/Make.inc/Makefile.inc.x86-64_pc_linux2 > src/Makefile.inc
+pre-config: sed "s%CFLAGS\([[:space:]]*\)=\([[:space:]]*\)\(.*\)%CFLAGS\1=\2-fPIC -DPIC -DINTSIZE64 -DSCOTCH_PTHREAD -I${MPI_INCLUDE_DIR} \3%g" src/Make.inc/Makefile.inc.x86-64_pc_linux2 src/Makefile.inc
 
 build: cd src && make -j$SCBI_JOBS ptscotch

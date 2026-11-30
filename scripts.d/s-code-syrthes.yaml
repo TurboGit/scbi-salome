@@ -27,7 +27,7 @@ env:
 
 out-of-tree: false
 
-config: rsync -az ../src/* $PREFIX
+config: sync-tree ../src/* $PREFIX
 
 install: |-
   cd $PREFIX/src/syrthes-install

@@ -44,7 +44,7 @@ install: make install
 
 post-install: |-
   FILE = ${PREFIX}/plugins/meshbooleanplugin/MyPlugDialog_ui.py
-  sed '$d' $FILE > MyPlugDialog_ui.py
+  sed '$d' $FILE MyPlugDialog_ui.py
   echo "from qwt import QwtPlot" >> MyPlugDialog_ui.py
   echo >> MyPlugDialog_ui.py
   mv MyPlugDialog_ui.py $FILE

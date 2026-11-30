@@ -61,8 +61,8 @@ build: make -j$SCBI_HALF_JOBS
 install: make install
 
 post-install: |-
-  sed -i '6i_newclass=True' $PREFIX/lib/python/ifcopenshell/ifcopenshell_wrapper.py
-  sed -i -e 's/__swig_getmethods__/#__swig_getmethods__/g' -e 's/__swig_setmethods__/#__swig_setmethods__/g' $PREFIX/lib/python/ifcopenshell/ifcopenshell_wrapper.py
+  sed '6i_newclass=True' $PREFIX/lib/python/ifcopenshell/ifcopenshell_wrapper.py
+  sed 's/__swig_getmethods__/#__swig_getmethods__/g;s/__swig_setmethods__/#__swig_setmethods__/g' $PREFIX/lib/python/ifcopenshell/ifcopenshell_wrapper.py
   if is-dir($PREFIX/lib/python/ifcopenshell):
       mkdir -p "$PREFIX"/lib/python${PYTHON_VERSION}/site-packages
       mv "$PREFIX"/lib/python/ifcopenshell "$PREFIX"/lib/python${PYTHON_VERSION}/site-packages

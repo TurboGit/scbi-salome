@@ -35,4 +35,4 @@ out-of-tree: false
 
 install: |-
   cd ..
-  rsync -a --delete src/. install
+  sync-tree --delete src/. install
