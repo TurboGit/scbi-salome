@@ -83,7 +83,7 @@ build:
 install:
   _: make install
   mingw: |-
-    mkdir -p $PREFIX
+    make-dir $PREFIX
     copy bin $PREFIX
     copy lib $PREFIX
     copy include $PREFIX

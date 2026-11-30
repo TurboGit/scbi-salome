@@ -21,6 +21,6 @@ pre-config: copy $SCBI_PLUGINS/support/mumps-makefile.inc ../src/Makefile.inc
 
 build: make -j$SCBI_JOBS
 
-install: mkdir -p $PREFIX/include && cp -pv include/* $PREFIX/include && mkdir $PREFIX/lib && cp -pv lib/* $PREFIX/lib
+install: make-dir $PREFIX/include && cp -pv include/* $PREFIX/include && make-dir $PREFIX/lib && cp -pv lib/* $PREFIX/lib
 
 prefix: NONE

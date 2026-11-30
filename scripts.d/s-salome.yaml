@@ -3,7 +3,7 @@ plugin: s-salome
 functions:
   copy-modules-salome:
     run: |-
-      mkdir EDF
+      make-dir EDF
       delete artifacts/source-refs.txt
       #  Record source reference for QA
       #  (nothing for aggregated modules, build dependencies and
@@ -27,7 +27,7 @@ functions:
               source $F
           done < <(find $out_dir_Path/extra.env.d/ -type f -name "[0-9]*.sh" | sort -V)
       #  The directory where the environment files are stored
-      mkdir -p extra.env.d
+      make-dir extra.env.d
       SVER = get-version
       SVAR = $VARIANT
       #  Override some possible values
@@ -260,12 +260,12 @@ wrapup: |-
   #  Clean-up previous installation if any
   delete $APPDIR/*
   delete-tree $APPDIR/artifacts
-  mkdir -p $APPDIR
+  make-dir $APPDIR
   cd $APPDIR
   if enabled(application) or enabled(installer):
       log 1 salome prepare the application directory
       #  Add some build artifacts for traceability
-      mkdir -p artifacts
+      make-dir artifacts
       copy ../logs/build-plan artifacts
       date > artifacts/creation-time.txt
       scbi --version > artifacts/scbi_versions.txt

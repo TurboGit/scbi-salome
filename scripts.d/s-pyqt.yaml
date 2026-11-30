@@ -40,7 +40,7 @@ install: make install
 
 post-install: |-
   if not empty($SIP_ROOT_DIR):
-      mkdir -p $PREFIX/sip
+      make-dir $PREFIX/sip
       copy $SIP_ROOT_DIR/* $PREFIX/sip
 
 prefix: NONE

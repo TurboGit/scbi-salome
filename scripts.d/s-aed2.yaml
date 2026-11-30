@@ -18,6 +18,6 @@ out-of-tree: false
 
 build: make -j1
 
-install: mkdir -p $PREFIX/include && cp -pv *.mod $PREFIX/include && cp -pv include/* $PREFIX/include && mkdir $PREFIX/lib && cp -pv libaed2.* $PREFIX/lib
+install: make-dir $PREFIX/include && cp -pv *.mod $PREFIX/include && cp -pv include/* $PREFIX/include && make-dir $PREFIX/lib && cp -pv libaed2.* $PREFIX/lib
 
 prefix: NONE

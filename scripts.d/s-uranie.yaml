@@ -38,7 +38,7 @@ install: make install
 
 post-install: |-
   if is-dir($PREFIX/lib/python/URANIE):
-      mkdir -p "$PREFIX"/lib/python${PYTHON_VERSION}/site-packages
+      make-dir "$PREFIX"/lib/python${PYTHON_VERSION}/site-packages
       mv "$PREFIX"/lib/python/URANIE "$PREFIX"/lib/python${PYTHON_VERSION}/site-packages
       rmdir "$PREFIX"/lib/python
 

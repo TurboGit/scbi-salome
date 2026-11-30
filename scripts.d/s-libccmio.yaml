@@ -24,8 +24,8 @@ build: |-
 install: |-
   SBDIR = output dirname $PREFIX
   LIBCCMIO_SRC_DIR = last-modified-directory "$SBDIR/src/libccmio-*"
-  mkdir $PREFIX
-  mkdir -p $libccmio_install_dir
+  make-dir $PREFIX
+  make-dir $libccmio_install_dir
   copy $LIBCCMIO_SRC_DIR/linux/debug/64/lib $libccmio_install_dir
-  mkdir -p $inc_dir
+  make-dir $inc_dir
   copy $LIBCCMIO_SRC_DIR/libccmio/*.h $inc_dir

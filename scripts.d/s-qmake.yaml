@@ -25,5 +25,5 @@ build: make qmake_all -j$SCBI_JOBS
 
 install: |-
   make install_mkspecs
-  mkdir $PREFIX/bin
+  make-dir $PREFIX/bin
   copy bin/qmake* $PREFIX/bin

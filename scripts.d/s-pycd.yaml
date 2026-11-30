@@ -12,5 +12,5 @@ depends:
 out-of-tree: false
 
 install: |-
-  mkdir -p ../install
+  make-dir ../install
   copy src/* ../install

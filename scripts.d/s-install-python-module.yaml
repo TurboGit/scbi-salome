@@ -43,7 +43,7 @@ install: |-
   #  the host of the URL (https://<host>/...)
   HOST = ${PYPIURL#*://}
   HOST = ${HOST%%/*}
-  mkdir -p $PREFIX/lib/python$PYTHON_VERSION/site-packages
+  make-dir $PREFIX/lib/python$PYTHON_VERSION/site-packages
   pip3 install --ignore-installed --no-deps --trusted-host $HOST --index-url=$PYPIURL --prefix=$PREFIX $(config-options)
 
 post-install: |-
@@ -52,7 +52,7 @@ post-install: |-
           cp $site_file $PREFIX/lib/python$PYTHON_VERSION/site-packages/site.py
   handle-dist-post-install $PREFIX $TARGET
   if not exists($PREFIX/bin/python):
-      mkdir -p $PREFIX/bin
+      make-dir $PREFIX/bin
       ln -fs $(command-path python$PYTHON_VERSION) $PREFIX/bin/python
 
 prefix: NONE

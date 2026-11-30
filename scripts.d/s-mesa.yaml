@@ -13,7 +13,7 @@ out-of-tree:
 
 install:
   mingw-bin: |-
-    mkdir -p ../install/bin
+    make-dir ../install/bin
     copy x64/* ../install/bin
 
 prefix:
