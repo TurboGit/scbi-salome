@@ -267,8 +267,8 @@ wrapup: |-
       #  Add some build artifacts for traceability
       make-dir artifacts
       copy ../logs/build-plan artifacts
-      date > artifacts/creation-time.txt
-      scbi --version > artifacts/scbi_versions.txt
+      timestamp > artifacts/creation-time.txt
+      echo $SCBI_VERSION > artifacts/scbi_versions.txt
       if not empty($CI_JOB_NAME):
           echo CI_JOB_NAME $CI_JOB_NAME >> artifacts/gitlab-ci.data
       if not empty($CI_PIPELINE_ID):
