@@ -43,7 +43,7 @@ install:
   _: make install
   bin: |-
     delete-tree ../install
-    ln -s src ../install
+    link-dir src ../install
 
 prefix:
   bin: NONE

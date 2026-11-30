@@ -326,7 +326,7 @@ wrapup: |-
           if enabled(zip):
               delete $SCRIPT_NAME.zip salome-$REF
               if $SCBI_IS_WINDOWS == yes:
-                  ln -s $APPDIR salome-$REF
+                  link-dir $APPDIR salome-$REF
                   zip -9r $SCRIPT_NAME.zip salome-$REF
                   delete salome-$REF
               else:

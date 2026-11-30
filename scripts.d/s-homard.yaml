@@ -65,6 +65,6 @@ post-install: |-
   if is-dir($DDIR):
       cd $DDIR
       for dir in *:
-          ln -s $dir/* .
+          link-dir $dir/* .
 
 prefix: NONE
