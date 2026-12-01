@@ -280,10 +280,4 @@ install:
   _: make install
   mingw: cmake --install .
 
-post-install: |-
-  IDIR = last-modified-directory ../install/lib*/cmake/paraview*
-  if is-dir($IDIR):
-      edit-file 's/COMPONENTS          C/#COMPONENTS          C/g' $IDIR/vtk/VTK-vtk-module-find-packages.cmake
-  return 0
-
 prefix: NONE
