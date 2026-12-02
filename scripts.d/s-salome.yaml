@@ -267,7 +267,7 @@ wrapup: |-
       #  Add some build artifacts for traceability
       make-dir artifacts
       copy ../logs/build-plan artifacts
-      timestamp > artifacts/creation-time.txt
+      echo $(timestamp) > artifacts/creation-time.txt
       echo $SCBI_VERSION > artifacts/scbi_versions.txt
       if not empty($CI_JOB_NAME):
           echo CI_JOB_NAME $CI_JOB_NAME >> artifacts/gitlab-ci.data
@@ -281,7 +281,7 @@ wrapup: |-
       copy $SCBI_PLUGINS/support/icon.png .
       copy $SCBI_PLUGINS/support/salome_template.desktop .
       copy $SCBI_PLUGINS/support/env_launch.sh .
-      copy EDF/s-salome-kernel/bin/salome/appli/.bashrc EDF/s-salome-kernel
+      copy EDF/s-salome-kernel/bin/salome/appliskel/.bashrc EDF/s-salome-kernel
       KERNEL_PYTHON = EDF/s-salome-kernel/lib/python$PYTHON_VERSION
       if is-dir($KERNEL_PYTHON/site-packages/salome/salome/kernel):
           copy $SCBI_PLUGINS/support/salome-new-python-layout salome
