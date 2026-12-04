@@ -1,18 +1,24 @@
 #!/bin/bash
 
-ENV=v911
+[[ -z $1 ]] &&
+    {
+        echo "usage: $0 <env>"
+        exit 1
+    }
+
+ENV=$1
 
 function get-deps()
 {
     local MODULE=$1
 
     if [ ! -f $MODULE.deps ]; then
-        VER=$(scbi --env=$ENV --module-ref:version $MODULE)
+        VER=$(scbi --env=$ENV show --module-ref:version $MODULE)
         echo $MODULE:$VER
 
         echo salome: $MODULE:$VER > $MODULE.deps
 
-        scbi --env=$ENV --list-depends:direct $MODULE |
+        scbi --env=$ENV show --depends:direct $MODULE |
             while read m; do
                 echo "salome: $m"
             done >> $MODULE.deps
@@ -22,7 +28,7 @@ function get-deps()
             get-deps $mm
         done < $MODULE.deps
 
-        scbi --env=$ENV --list-depends:direct --list-externals:only $MODULE |
+        scbi --env=$ENV show --depends:direct --externals:only $MODULE |
             while read m; do
                 echo "external: $m"
             done >> $MODULE.deps

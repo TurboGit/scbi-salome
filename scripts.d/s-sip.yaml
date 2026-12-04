@@ -1,0 +1,9 @@
+plugin: s-sip
+
+modules:
+  - s-sip-tools
+  - s-pyqt-sip
+
+aggregate: direct
+
+prefix: NONE

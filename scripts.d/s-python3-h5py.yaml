@@ -1,0 +1,15 @@
+plugin: s-python3-h5py
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-h5py:[v]
+
+depends:
+  - s-python3-numpy
+
+config-options:
+  - h5py==$(get-version)
