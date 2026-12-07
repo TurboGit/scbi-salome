@@ -263,7 +263,7 @@ wrapup: |-
   make-dir $APPDIR
   cd $APPDIR
   if enabled(application) or enabled(installer):
-      log 1 salome prepare the application directory
+      log 1 prepare the application directory
       #  Add some build artifacts for traceability
       make-dir artifacts
       copy ../logs/build-plan artifacts
@@ -275,7 +275,7 @@ wrapup: |-
           echo CI_PIPELINE_ID $CI_PIPELINE_ID >> artifacts/gitlab-ci.data
       #  Copy EDF's modules into sub-directory EDF
       copy-modules-salome
-      log 1 salome setup application environment
+      log 1 setup application environment
       setup-env-salome $PREFIX $TARGET $VARIANT
       #  install some support scripts & patch version
       copy $SCBI_PLUGINS/support/icon.png .
@@ -291,16 +291,16 @@ wrapup: |-
       #  is the installer to be created?
       if enabled(installer) or enabled(zip):
           if enabled(zip):
-              log 1 salome generate zip archive, may take some time ...
+              log 1 generate zip archive, may take some time...
               ZIP = command-path zip
               if empty($ZIP):
-                  log 1 salome required tool zip missing
+                  log 1 required tool zip missing
                   return 1
           else:
-              log 1 salome generate self installer, may take some time ...
+              log 1 generate self installer, may take some time...
               MAKESELF = command-path makeself
               if empty($MAKESELF):
-                  log 1 salome required tool makeself missing
+                  log 1 required tool makeself missing
                   return 1
           #  create the .run auto-installer to be distributed
           edit-file "s,__SALOMEVERSION__,$SALOME_PREREQUIS_VERSION,g" $SCBI_PLUGINS/support/install-setup setup
@@ -324,6 +324,7 @@ wrapup: |-
           else:
               O_COMPRESS = --bzip2
           if enabled(zip):
+              log 1 $SCRIPT_NAME.zip
               delete $SCRIPT_NAME.zip salome-$REF
               if $SCBI_IS_WINDOWS == yes:
                   link-dir $APPDIR salome-$REF
@@ -338,6 +339,7 @@ wrapup: |-
               #  to ustar POSIX standard in Debian-12 for compatibility
               #  reasons. But the ustar format has restriction on filename
               #  length.
+              log 1 $SCRIPT_NAME.run
               MS_OPTS = $O_COMPRESS --tar-quietly
               if $SCBI_OS_MAJOR_VERSION >= 12:
                   MS_OPTS = $MS_OPTS --tar-format gnu
