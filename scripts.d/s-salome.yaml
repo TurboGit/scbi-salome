@@ -1,7 +1,7 @@
 plugin: s-salome
 
 functions:
-  copy-modules-salome:
+  record-source-refs:
     run: |-
       make-dir EDF
       delete artifacts/source-refs.txt
@@ -274,7 +274,7 @@ wrapup: |-
       if not empty($CI_PIPELINE_ID):
           echo CI_PIPELINE_ID $CI_PIPELINE_ID >> artifacts/gitlab-ci.data
       #  Copy EDF's modules into sub-directory EDF
-      copy-modules-salome
+      record-source-refs
       log 1 setup application environment
       setup-env-salome $PREFIX $TARGET $VARIANT
       #  install some support scripts & patch version
