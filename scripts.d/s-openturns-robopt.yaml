@@ -14,6 +14,9 @@ archive:
   file: openturns-${VERSION%|*}.tar.gz
   dir: otrobopt-${VERSION#*|}
 
+archive-sha256:
+  - 77101f38e221e3c6291cd2682c634b5f20f53f5177fd927177d5e8a6a8f9e00a  openturns-1.25.1.tar.gz
+
 depends:
   - os@-python3
   - s-openturns

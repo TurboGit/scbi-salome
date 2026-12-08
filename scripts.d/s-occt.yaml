@@ -13,6 +13,9 @@ archive:
   url: https://github.com/Open-Cascade-SAS/OCCT-Archive/archive/refs/tags
   file: $VERSION.zip
 
+archive-sha256:
+  - cc2b918666cd57805eab50a7fcf0e2f2e0a49b2dac86d53274ff2568f892f923  SALOME_9_15_V7_9_0a1.zip
+
 depends:
   common:
     - os@-freeimage-dev

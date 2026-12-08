@@ -13,6 +13,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: ParaView-$VERSION.tar.gz
 
+archive-sha256:
+  - 286ae82c8db91e2118b9bf24328ee9112b83abfcbe17f71ff5e8c83d0cdb576e  ParaView-6.0.0-c61dcc8ee0.tar.gz
+
 patches:
   _:
     - if ref =~ 5.8: paraview-autoload.patch

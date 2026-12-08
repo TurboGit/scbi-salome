@@ -25,6 +25,9 @@ archive:
   file: sip-${VERSION%|*}-PyQt5_sip-${VERSION#*|}.tar.gz
   dir: sip-${VERSION%|*}
 
+archive-sha256:
+  - 9cd3e28f3b116cfaa3d17eceef1efc6278e601cc54029c9833b7c8e6bd28534d  sip-5.5.0-PyQt5_sip-12.17.0.tar.gz
+
 patches:
   - if ref =~ 4.19.6: sip-4.19-f_back.patch
   - if ref =~ 4.19.25: sip-4.19.25-f_back.patch

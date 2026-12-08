@@ -16,6 +16,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: PyFMI-$VERSION.tar.gz
 
+archive-sha256:
+  - c6453baa45229fd720eb26b4423d6632e5e9703123dd7a7852af1e5d0488f2e1  PyFMI-2.13.1.tar.gz
+
 patches:
   - if ref =~ 2.6: pyfmi-2.6-python-3.1x.01.patch
 

@@ -22,6 +22,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: opencv-$VERSION.tar.gz
 
+archive-sha256:
+  - 8a242b1901e556fc72a48b364acdf52854104de38033475b3c8a4a794ba13fbc  opencv-3.2.0.tar.gz
+
 patches:
   - if ref =~ 3.2:
       - opencv-3.2.0-ccache.patch

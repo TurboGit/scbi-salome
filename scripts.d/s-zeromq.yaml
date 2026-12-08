@@ -7,6 +7,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: zeromq-$VERSION.tar.gz
 
+archive-sha256:
+  - aaee3c2b31d353048309e65c4c03dd60c81ab1347f1da6bd11f3cc26c698f3a8  zeromq-4.3.1.tar.gz
+
 build-depends:
   - s-cmake
 

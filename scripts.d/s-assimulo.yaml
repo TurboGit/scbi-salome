@@ -16,6 +16,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: assimulo-$VERSION.tar.gz
 
+archive-sha256:
+  - 5c4f845f180053e583ea27f26f64e2b3869838b215e1f49844974ba7c703e2df  assimulo-3.5.2.tar.gz
+
 build-depends:
   - os@-python3
   - s-python-modules

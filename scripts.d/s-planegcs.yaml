@@ -7,6 +7,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: planegcs-$VERSION.tar.gz
 
+archive-sha256:
+  - d8cef1cf275c3c936b3d2d89c8766e2ec435ca8d8b3dc97602cfd5cf701a5d56  planegcs-0.18-3cb6890.tar.gz
+
 patches:
   - if ref =~ 0.20: planegcs-0.20.patch
 

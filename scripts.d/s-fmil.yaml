@@ -13,6 +13,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: FMILibrary-$VERSION.tar.gz
 
+archive-sha256:
+  - 8199d3e9423494b714b9c4e42f055248457a7c9162df3d4652000aa9a10b8316  FMILibrary-2.4.1.tar.gz
+
 build-depends:
   - os@-doxygen
   - s-cmake

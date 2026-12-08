@@ -13,6 +13,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: openvkl-$VERSION.tar.gz
 
+archive-sha256:
+  - 55a7c2b1dcf4641b523ae999e3c1cded305814067d6145cc8911e70a3e956ba6  openvkl-1.0.1.tar.gz
+
 depends:
   - s-embree
   - s-rkcommon

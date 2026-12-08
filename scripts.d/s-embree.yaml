@@ -13,6 +13,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: embree-$VERSION.tar.gz
 
+archive-sha256:
+  - 00dbd852f19ae2b95f5106dd055ca4b304486436ced0ccf842aec4e38a4df425  embree-3.13.1.tar.gz
+
 patches:
   mingw:
     - embree-3.12.2.msys2.patch

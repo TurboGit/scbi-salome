@@ -13,6 +13,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: netgen-$VERSION.tar.gz
 
+archive-sha256:
+  - cb97f79d8f4d55c00506ab334867285cde10873c8a8dc783522b47d2bc128bf9  netgen-5.3.1.tar.gz
+
 patches:
   - if ref =~ 5.3:
       - netgen-53-for-salome.patch

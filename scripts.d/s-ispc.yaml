@@ -13,6 +13,9 @@ archive:
   url: https://github.com/ispc/ispc/releases/download/$VERSION
   file: ispc-$VERSION-linux.tar.gz
 
+archive-sha256:
+  - 88db3d0461147c10ed81053a561ec87d3e14265227c03318f4fcaaadc831037f  ispc-v1.16.1-linux.tar.gz
+
 build-depends:
   _:
     - os@-ncurses-dev

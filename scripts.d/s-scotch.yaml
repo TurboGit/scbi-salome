@@ -21,6 +21,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: scotch-$VERSION.tar.gz
 
+archive-sha256:
+  - 9c2c75c75f716914a2bd1c15dffac0e29a2f8069b2df1ad2b6207c984b699450  scotch-6.1.2.tar.gz
+
 depends:
   - os@-bison
   - os@-flex

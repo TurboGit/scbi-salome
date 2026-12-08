@@ -17,6 +17,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: omniORBpy-$VERSION.tar.gz
 
+archive-sha256:
+  - 21a7a38f608e59c0b71de869c6eee291b7bbe38195aba88f1a47d3f96cd35492  omniORBpy-4.2.5.tar.gz
+
 patches:
   _:
     - omniorb-noinitfile.patch

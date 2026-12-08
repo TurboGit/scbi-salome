@@ -23,5 +23,8 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: llvm-project-$VERSION.src.tar.gz
 
+archive-sha256:
+  - 23577daa7d2b4f9ba9eafe2b5d6735589b160654c234071925094a9965bdd8f7  llvm-project-16.0.6.src.tar.gz
+
 build-depends:
   - s-cmake

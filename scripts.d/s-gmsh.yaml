@@ -13,6 +13,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: gmsh-$VERSION-source.tgz
 
+archive-sha256:
+  - 300cbb74b6fb88062aba70b1f5f31a8980177a4af415221a16ec8c0aa1d72afd  gmsh-4.14.1-source.tgz
+
 patches:
   - if ref =~ 4.10:
       - if ${OCCTV//_/} =~ 780: gmsh-4.10.3-occt780.patch

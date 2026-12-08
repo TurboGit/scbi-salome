@@ -10,6 +10,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: med-$VERSION.tar.gz
 
+archive-sha256:
+  - f8f1edc6874bc48d8f3e4e8be1cf7379ed318726d8abc6804e85e821555b1fa8  med-6.0.1.tar.gz
+
 patches:
   - if ref =~ 4.: medfile-mpi-config.patch
 

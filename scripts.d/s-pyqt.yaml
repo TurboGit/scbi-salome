@@ -16,6 +16,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: PyQt-$VERSION.tar.gz
 
+archive-sha256:
+  - 965ba50e7029b37f218a54ace24e87c77db3e5a9f0b83baeb21fb57b4154b838  PyQt-5.15.3.tar.gz
+
 patches:
   - if ref =~ 5.15: qpycore-init-pyqtparaview.patch
   - if ref =~ 5.15.3: pyqt-5.15.3-sip5-py313.patch

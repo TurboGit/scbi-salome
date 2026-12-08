@@ -13,6 +13,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: rkcommon-$VERSION.tar.gz
 
+archive-sha256:
+  - b24d063541ccbfd69e6d77485b509d1bbffd9744e735dbd9bd8647eb8751c5b7  rkcommon-v1.7.0.tar.gz
+
 patches:
   mingw:
     - rkcommon-1.5.1-all.patch
