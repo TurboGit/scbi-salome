@@ -10,7 +10,7 @@ all: clean.install core
 	cp -r scripts.d/* $(SCRDIR)
 	cp scripts.d/.env* $(SCRDIR)
 	cp scripts.d/.plan* $(SCRDIR)
-	cp scripts.d/.pkgs* $(SCRDIR)
+	cp scripts.d/.os-packages* $(SCRDIR)
 	echo "SALOME plugins : ${VER}" > $(SCRDIR)/.scbi_salome_version.txt
 
 	cd scripts.d; find . -type f > $(SCRDIR)/.salome.plugins
@@ -26,7 +26,7 @@ clean.install:
 	fi
 
 lint:
-	scbi lint --error scripts.d/s-*
+	scbi lint --error scripts.d/s-* scripts.d/.os-packages-salome.yaml
 	echo No problem detected
 
 doc: force core.doc
