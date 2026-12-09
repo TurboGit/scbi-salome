@@ -32,7 +32,7 @@ build-depends:
     - s-python-modules
   _:
     - os@-sphinx-common
-    - if not enabled(no-doc): os@-sphinx-intl
+    - if not enabled(no-doc): s-python3-sphinx-intl
     - s-sip
     - s-swig
     - s-salome-bootstrap

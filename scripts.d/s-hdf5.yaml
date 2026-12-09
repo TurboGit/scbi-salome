@@ -85,7 +85,7 @@ depends:
 build-depends:
   common:
     - if not enabled(no-doc): os@-sphinx-common
-    - if not enabled(no-doc): os@-sphinx-intl
+    - if not enabled(no-doc): s-python3-sphinx-intl
     - s-cmake
   mingw:
     - os@-gfortran
