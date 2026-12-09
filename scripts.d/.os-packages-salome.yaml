@@ -30,8 +30,6 @@ packages:
     deb: libnlopt-dev
   os@-openblas-dev:
     deb: libopenblas-dev
-  os@-pypy-setuptools:
-    deb: pypy-setuptools
   os@-pyqt-sip:
     deb: python3-pyqt5.sip
   os@-python3-cftime:
