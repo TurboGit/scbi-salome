@@ -28,7 +28,7 @@ build-depends:
     - s-cmake
   _:
     - if not enabled(no-doc): os@-python3-sphinx
-    - if not enabled(no-doc): os@-sphinx-intl
+    - if not enabled(no-doc): s-python3-sphinx-intl
     - s-python-modules
 
 env:

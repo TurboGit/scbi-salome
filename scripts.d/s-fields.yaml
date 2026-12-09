@@ -23,7 +23,7 @@ depends:
 build-depends:
   - os@-python3-stemmer
   - os@-sphinx-common
-  - os@-sphinx-intl
+  - s-python3-sphinx-intl
   - s-cmake
   - s-salome-bootstrap
 

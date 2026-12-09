@@ -35,7 +35,7 @@ build-depends:
     - os@-cppunit-dev
     - os@-python3-sphinx-rtd-theme
     - if not enabled(no-doc): os@-sphinx-common
-    - if not enabled(no-doc): os@-sphinx-intl
+    - if not enabled(no-doc): s-python3-sphinx-intl
     - s-swig
 
 env:

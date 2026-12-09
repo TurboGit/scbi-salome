@@ -36,7 +36,7 @@ build-depends:
     - s-cmake
   default:
     - os@-sphinx-common
-    - os@-sphinx-intl
+    - s-python3-sphinx-intl
     - s-salome-bootstrap
 
 env:

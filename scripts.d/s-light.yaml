@@ -22,7 +22,7 @@ build-depends:
   - os@-python3-sphinx
   - os@-python3-sphinx-rtd-theme
   - os@-sphinx-common
-  - os@-sphinx-intl
+  - s-python3-sphinx-intl
   - s-cmake
   - s-swig
   - s-salome-configuration
