@@ -1,7 +1,7 @@
 plugin: s-python-modules
 
 variants:
-  core:
+  default:
     - wand
     - pyaml
     - toml

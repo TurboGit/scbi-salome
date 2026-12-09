@@ -243,6 +243,8 @@ modules:
     - s-scalapack
     - s-gotm
     - s-aed2
+  carmel:
+    - s-carmel-study
   mingw:
     - s-paraview
     - s-salome-kernel

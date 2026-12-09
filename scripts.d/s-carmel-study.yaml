@@ -10,6 +10,9 @@ vcs:
   protocol: git
   url: https://gitlab.univ-lille.fr/loic.chevallier/carmelstudy.git
 
+build-depends:
+  - s-cmake
+
 depends:
   - s-qt
   - s-med-file
