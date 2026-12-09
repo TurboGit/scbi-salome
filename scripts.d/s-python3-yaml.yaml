@@ -9,7 +9,7 @@ with-variants:
       - os@-python3-yaml:[v]
 
 build-depends:
-  - libyaml-dev
+  - os@-yaml-dev
 
 config-options:
   - pyyaml==$(get-version)
