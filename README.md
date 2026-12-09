@@ -11,7 +11,7 @@ Those are based on the SCBI build driver. See project
 First some prerequisites for the SCBI driver itself:
 
 ```
- apt install -y git rsync gcc lsb-release
+ apt install -y git gcc
 ```
 
 The SCBI driver is integrated as sub-module.
@@ -76,23 +76,23 @@ chroot.
 ## To build SALOME master:
 
 ```
- scbi --env=dev --deps --update --safe --enable-application s-salome
+ scbi --env=dev --deps --update:prefetch --safe --enable-application s-salome
 ```
 
 And to also create an installer:
 
 ```
- scbi --env=dev --deps --update --safe --enable-installer s-salome
+ scbi --env=dev --deps --update:prefetch --safe --enable-installer s-salome
 ```
 
 ## To build SALOME v916:
 
 ```
- scbi --env=v916 --deps --update --safe --enable-application s-salome
+ scbi --env=v916 --deps --update:prefetch --safe --enable-application s-salome
 ```
 
 And to also create an installer:
 
 ```
- scbi --env=v916 --deps --update --safe --enable-installer s-salome
+ scbi --env=v916 --deps --update:prefetch --safe --enable-installer s-salome
 ```
