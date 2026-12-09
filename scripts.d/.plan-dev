@@ -276,7 +276,7 @@ s-coolprop:#6.4.3
         s-gdal:skip
 ]
 
-[ = mingw
+[ = mgw
         s-salome:MINGW
         s-clang
         s-qt
