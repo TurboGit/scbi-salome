@@ -32,12 +32,13 @@ depends:
     - s-adao-interface
     - s-ydefx
     - if not enabled(no-doc):
-        - os@-sphinx-common
         - os@-python3-numpydoc
+        - os@-sphinx-common
 
 build-depends:
   common:
     - os@-boost-locale-dev
+    - if not enabled(no-doc): s-python3-sphinx-intl
     - s-cmake
   default:
     - if not enabled(no-doc):

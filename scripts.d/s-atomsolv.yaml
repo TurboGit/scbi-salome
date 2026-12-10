@@ -15,6 +15,7 @@ depends:
   - s-atomgen
 
 build-depends:
+  - if not enabled(no-doc): s-python3-sphinx-intl
   - s-cmake
   - s-swig
 
