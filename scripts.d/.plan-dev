@@ -289,6 +289,9 @@ s-coolprop:#6.4.3
         s-gdal:#3.7.1
         s-netcdf/default:#4.9.2
 
+        # the OS package uses 32 bits SCOTCH_Num, MEDCoupling 64 bits ids
+        s-ptscotch/default:#6.1.2
+
         s-catalyst:skip
 ]
 
