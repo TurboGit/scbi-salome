@@ -32,14 +32,14 @@ patches:
 depends:
   common:
     - os@-cfitsio-dev
+    - os@-curl4-openssl-dev
+    - os@-expat-dev
     - os@-freexl-dev
     - os@-geos-dev
     - os@-json-c-dev
-    - os@-postgresql
-    - os@-curl4-openssl-dev
-    - os@-expat-dev
     - os@-lzma-dev
     - os@-pcre2-dev
+    - os@-postgresql
     - os@-sqlite3-dev
     - os@-ssl-dev
     - os@-xml2-dev
@@ -60,6 +60,8 @@ build-depends:
 env:
   common:
     - set-var GDAL_ROOT_DIR $PREFIX
+    #  hint of FindGDAL (VTK)
+    - set-var GDAL_ROOT $PREFIX
     - set-var GDAL_INCLUDE_DIR $PREFIX/include
     - set-var GDAL_LIBRARY $PREFIX/lib
     - add-to-var C_INCLUDE_PATH $PREFIX/include
