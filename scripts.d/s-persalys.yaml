@@ -33,7 +33,7 @@ depends:
     - s-ydefx
     - if not enabled(no-doc):
         - os@-sphinx-common
-        - python3-numpydoc
+        - os@-python3-numpydoc
 
 build-depends:
   common:
