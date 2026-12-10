@@ -36,6 +36,15 @@ depends:
     - os@-geos-dev
     - os@-json-c-dev
     - os@-postgresql
+    - os@-curl4-openssl-dev
+    - os@-expat-dev
+    - os@-lzma-dev
+    - os@-pcre2-dev
+    - os@-sqlite3-dev
+    - os@-ssl-dev
+    - os@-xml2-dev
+    - os@-zlib1g-dev
+    - os@-zstd-dev
     - s-proj
     - s-netcdf
     - s-hdf5
