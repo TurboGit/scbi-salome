@@ -308,7 +308,6 @@ wrapup: |-
           edit-file "s,__SALOMEVERSION__,$SALOME_PREREQUIS_VERSION,g" $SCBI_PLUGINS/support/install-setup setup
           copy $SCBI_PLUGINS/support/install-setup-common .
           chmod a+x setup
-          copy $SCBI_PLUGINS/support/servers.pvsc .
           #  Startup Windows script to fix Python path to get access to
           #  PyQt if needed by a startup script.
           if $SCBI_IS_WINDOWS == yes:
