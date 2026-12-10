@@ -36,6 +36,7 @@ env:
 
 config-options:
   - -DCMAKE_INSTALL_PREFIX=$PREFIX
+  - -DCMAKE_INSTALL_LIBDIR=lib
   - -DPython_EXECUTABLE=$(command-path python$PYTHON_VERSION)
   - -DPython3_EXECUTABLE=$(command-path python$PYTHON_VERSION)
   - -DCMAKE_FIND_ROOT_PATH=ON
