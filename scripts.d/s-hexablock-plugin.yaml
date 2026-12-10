@@ -26,6 +26,7 @@ build-depends:
     - os@-graphviz-dev
     - os@-python3-docutils
     - os@-python3-sphinx
+    - s-python3-sphinx-intl
     - s-swig
     - s-salome-bootstrap
 
