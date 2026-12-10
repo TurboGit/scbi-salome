@@ -240,7 +240,6 @@ s-coolprop:#6.4.3
 
 [ = deb,13
         s-salome/default:s13-DEV
-        # downgrade from 5.15.3 to 5.15.2 to use the native version
         s-opencv:#3.2.0       # native pkg is too recent
 
         s-python3-cftime/auto:1.6.2
@@ -263,7 +262,6 @@ s-coolprop:#6.4.3
 
 [ = rocky,9
         s-salome/default:r9-DEV
-        # downgrade from 5.15.3 to 5.15.2 to use the native version
         s-opencv:#3.2.0       # native pkg is too recent
 
         s-python3-cftime/auto:1.6.2
