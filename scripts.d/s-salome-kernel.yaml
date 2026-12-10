@@ -24,7 +24,6 @@ depends:
   default:
     - os@-cppunit-dev
     - os@-graphviz-dev
-    - os@-graphviz-dev
     - os@-python3-psutil
     - os@-xml2-dev
     - s-python3-numpy
