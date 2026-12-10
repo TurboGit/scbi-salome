@@ -66,6 +66,8 @@ config-options:
     - -DMEDCOUPLING_USE_64BIT_IDS=ON
     - -DMEDCOUPLING_MICROMED=OFF
     - -DMEDCOUPLING_ENABLE_SHAPERECOGN=ON
+    #  Red Hat family: lapacke.h is in a sub-directory
+    - if is-dir(/usr/include/lapacke): -DLAPACKE_INCLUDE_DIRS=/usr/include/lapacke
     - if enabled(cmake-debug): -DSALOME_CMAKE_DEBUG=ON
     - if enabled(no-doc): -DMEDCOUPLING_BUILD_DOC=OFF
   mpi:
