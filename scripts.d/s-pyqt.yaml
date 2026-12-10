@@ -38,7 +38,12 @@ env:
 
 out-of-tree: true
 
-config: python3 ../src/configure.py --confirm-license --no-designer-plugin --verbose --bindir=$PREFIX/bin --destdir=$PREFIX/lib/python$PYTHON_VERSION/site-packages --stubsdir=$PREFIX/lib/python$PYTHON_VERSION/site-packages --sipdir=${SIP_ROOT_DIR} --disable=QtNetwork --disable=QtWebSockets --qml-plugindir=$PREFIX/lib
+config: |-
+  #  Red Hat family: the qmake of Qt 5 is only installed as qmake-qt5
+  QMAKE_OPT =
+  if not is-file($QT5_ROOT_DIR/bin/qmake) and is-file($QT5_ROOT_DIR/bin/qmake-qt5):
+      QMAKE_OPT = --qmake=$QT5_ROOT_DIR/bin/qmake-qt5
+  python3 ../src/configure.py --confirm-license --no-designer-plugin --verbose --bindir=$PREFIX/bin --destdir=$PREFIX/lib/python$PYTHON_VERSION/site-packages --stubsdir=$PREFIX/lib/python$PYTHON_VERSION/site-packages --sipdir=${SIP_ROOT_DIR} --disable=QtNetwork --disable=QtWebSockets --qml-plugindir=$PREFIX/lib $QMAKE_OPT
 
 build: make -j$SCBI_JOBS
 
