@@ -34,6 +34,7 @@ env:
 
 config-options:
   - -DCMAKE_INSTALL_PREFIX=$PREFIX
+  - -DCMAKE_INSTALL_LIBDIR=lib
   - -DCMAKE_BUILD_TYPE=$(get-build-type CMAKE Release)
   - -DMIXMOD_BUILD_IOSTREAM=ON
   - -DMIXMOD_BUILD_CLI=ON
