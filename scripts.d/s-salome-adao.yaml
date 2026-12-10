@@ -25,6 +25,7 @@ depends:
 
 build-depends:
   - os@-sphinx-common
+  - if not enabled(no-doc): s-python3-sphinx-intl
   - s-cmake
   - s-adao-tool
 

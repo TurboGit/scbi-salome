@@ -17,6 +17,7 @@ depends:
   - s-cgal
 
 build-depends:
+  - if not enabled(no-doc): s-python3-sphinx-intl
   - s-cmake
 
 env:

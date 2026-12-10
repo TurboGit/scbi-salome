@@ -15,6 +15,7 @@ depends:
 
 build-depends:
   - os@-doxygen
+  - if not enabled(no-doc): s-python3-sphinx-intl
   - s-cmake
   - s-swig
   - s-salome-configuration
