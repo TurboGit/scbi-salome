@@ -18,10 +18,10 @@ patches:
   - if ref =~ 1.3: ttk-1.3.0-embree-include.patch
 
 depends:
-  - libboost-system-dev
-  - libpython3-dev
-  - libxt-dev
-  - libxcursor-dev
+  - os@-boost-system-dev
+  - os@-python3-dev
+  - os@-xt-dev
+  - os@-xcursor-dev
   - s-eigen
   - s-qt
   - s-embree

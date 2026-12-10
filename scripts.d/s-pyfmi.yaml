@@ -26,7 +26,7 @@ depends:
   common:
     - os@-python3
     - s-python-modules
-    - cython3
+    - os@-cython3
     - s-fmil
   assimulo:
     - s-assimulo
