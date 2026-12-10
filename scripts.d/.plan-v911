@@ -51,6 +51,7 @@ s-proj/auto:#7.2.0
 s-med-file:#4.1.1
 s-python3-nlopt/auto:2.4.2
 s-python3-rich/auto:9.11.0
+s-python3-cython/auto:3.3.2
 s-python3-sphinx-intl/auto:2.3.0
 s-python3-wand/auto:0.4.4
 s-python3-toml/auto:0.10.0

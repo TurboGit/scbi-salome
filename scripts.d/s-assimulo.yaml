@@ -22,7 +22,7 @@ archive-sha256:
 build-depends:
   - os@-python3
   - s-python-modules
-  - os@-cython3
+  - s-python3-cython
 
 env:
   - add-to-var LD_LIBRARY_PATH $PREFIX/lib
