@@ -45,6 +45,14 @@ config-options:
     - -DHAVE_HDF5_H=$HDF5_ROOT_DIR/include/hdf5.h
   default:
     - -DHDF5_LIBRARIES=$HDF5_LIBRARIES
+    #  Red Hat family: GNUInstallDirs uses lib64, the environment lib
+    - -DCMAKE_INSTALL_LIBDIR=lib
+    #  the HDF5 libraries given: netCDF does not look for the HDF5 CMake
+    #  package, its exported targets would link to the HDF5 targets
+    #  (hdf5-shared), unknown to the users of netCDF
+    - -DHDF5_C_LIBRARY=$HDF5_ROOT_DIR/lib/libhdf5.so
+    - -DHDF5_HL_LIBRARY=$HDF5_ROOT_DIR/lib/libhdf5_hl.so
+    - -DHDF5_INCLUDE_DIR=$HDF5_ROOT_DIR/include
     - -DHAVE_HDF5_H=$HDF5_ROOT_DIR/include/hdf5.h
   mingw:
     - -GMSYS Makefiles
