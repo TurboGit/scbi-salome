@@ -27,6 +27,9 @@ depends:
   - s-qt
   - s-sip
 
+build-depends:
+  - os@-qt5-qmake
+
 env:
   - set-var PYQT5_ROOT_DIR $PREFIX
   - set-var PYQT_ROOT_DIR $PREFIX
