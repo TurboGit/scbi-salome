@@ -218,7 +218,7 @@ s-coolprop:#6.4.3
 ]
 
 [ = deb,12
-        s-salome/default:s12-$RUN_VERSION7
+        s-salome/default:s12-$RUN_VERSION
 
         #  Only needed starting with Debian-13
         os@-python3-distutils-extra:skip
