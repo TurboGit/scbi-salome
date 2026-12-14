@@ -18,6 +18,7 @@ depends:
     - os@-metis-dev
     - os@-openblas-dev
     - os@-tirpc-dev
+    - s-python3-numpy
     - s-salome-configuration
   default:
     - s-med-file

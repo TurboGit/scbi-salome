@@ -15,6 +15,7 @@ build-depends:
 
 depends:
   - s-qt
+  - s-pyqt
   - s-med-file
   - s-med-coupling
   - s-pycd
