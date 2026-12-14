@@ -1,0 +1,63 @@
+diff --git a/cmake/SalomeMacros.cmake b/cmake/SalomeMacros.cmake
+index 00fbb2f..4d99f12 100644
+--- a/cmake/SalomeMacros.cmake
++++ b/cmake/SalomeMacros.cmake
+@@ -132,6 +132,21 @@ MACRO(SALOME_INSTALL_SCRIPTS file_list path)
+   ENDIF(NOT SALOME_INSTALL_SCRIPTS_DEF_PERMS)
+   SET(_all_pyc)
+   SET(_all_pyo)
++  # get relative path (from CMAKE_SOURCE_DIR to CMAKE_CURRENT_SOURCE_DIR)
++  FILE(RELATIVE_PATH rel_dir ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
++  # convert "/" to "_"
++  IF(rel_dir)
++    STRING(REGEX REPLACE "/" "_" unique_name ${rel_dir})
++  ELSE(rel_dir)
++    SET(unique_name _)
++  ENDIF(rel_dir)
++  # The name of the target, unique: also the directory of the compiled
++  # files, two calls may install files of the same name (__init__.py)
++  SET(_cnt 0)
++  WHILE(TARGET "PYCOMPILE${unique_name}_${_cnt}")
++    MATH(EXPR _cnt ${_cnt}+1)
++  ENDWHILE()
++  SET(_target_name "PYCOMPILE${unique_name}_${_cnt}")
+   FOREACH(file ${file_list})
+     SET(PREFIX "")
+     SET(_source_prefix "")
+@@ -151,8 +166,8 @@ MACRO(SALOME_INSTALL_SCRIPTS file_list path)
+       # Generate and install the pyc and pyo
+       # [ABN] Important: we avoid references or usage of CMAKE_INSTALL_PREFIX which is not correctly set 
+       # when using CPack.       
+-      SET(_pyc_file "${CMAKE_CURRENT_BINARY_DIR}/${we_ext}.cpython-${PYTHON_VERSION_MAJOR}${PYTHON_VERSION_MINOR}.pyc")
+-      SET(_pyo_file "${CMAKE_CURRENT_BINARY_DIR}/${we_ext}.cpython-${PYTHON_VERSION_MAJOR}${PYTHON_VERSION_MINOR}.opt-1.pyc")
++      SET(_pyc_file "${CMAKE_CURRENT_BINARY_DIR}/${_target_name}/${we_ext}.cpython-${PYTHON_VERSION_MAJOR}${PYTHON_VERSION_MINOR}.pyc")
++      SET(_pyo_file "${CMAKE_CURRENT_BINARY_DIR}/${_target_name}/${we_ext}.cpython-${PYTHON_VERSION_MAJOR}${PYTHON_VERSION_MINOR}.opt-1.pyc")
+       LIST(APPEND _all_pyc ${_pyc_file})
+       LIST(APPEND _all_pyo ${_pyo_file})
+       ADD_CUSTOM_COMMAND(
+@@ -165,25 +180,10 @@ MACRO(SALOME_INSTALL_SCRIPTS file_list path)
+       INSTALL(FILES ${_pyc_file} DESTINATION ${path}/__pycache__ PERMISSIONS ${PERMS})
+       INSTALL(FILES ${_pyo_file} DESTINATION ${path}/__pycache__ PERMISSIONS ${PERMS})
+     ENDIF(ext STREQUAL .py)
+-
+-  # get relative path (from CMAKE_SOURCE_DIR to CMAKE_CURRENT_SOURCE_DIR)
+-  FILE(RELATIVE_PATH rel_dir ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+-  # convert "/" to "_"
+-  IF(rel_dir)
+-    STRING(REGEX REPLACE "/" "_" unique_name ${rel_dir})
+-  ELSE(rel_dir)
+-    SET(unique_name _)
+-  ENDIF(rel_dir)
+-
+   ENDFOREACH(file ${file_list})
+   # Generate only one target for all requested Python script compilation.
+   # Make sure that the target name is unique too. 
+   IF(_all_pyc)
+-     SET(_cnt 0)
+-     WHILE(TARGET "PYCOMPILE${unique_name}_${_cnt}")
+-       MATH(EXPR _cnt ${_cnt}+1)
+-     ENDWHILE()
+-     SET(_target_name "PYCOMPILE${unique_name}_${_cnt}")
+      ADD_CUSTOM_TARGET(${_target_name} ALL DEPENDS ${_all_pyc} ${_all_pyo})
+      IF(SALOME_INSTALL_SCRIPTS_TARGET_NAME)
+        SET(${SALOME_INSTALL_SCRIPTS_TARGET_NAME} ${_target_name})
