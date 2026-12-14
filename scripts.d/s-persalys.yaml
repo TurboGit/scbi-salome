@@ -73,6 +73,9 @@ config-options:
     - -DSalomeGUI_DIR=$SalomeGUI_DIR
     - -DSalomeYACS_DIR=$SalomeYACS_DIR
     - -DUSE_SPHINX=$(is-enabled no-doc OFF ON)
+    #  not -W: the warnings of an older Sphinx (unresolved references
+    #  with Sphinx 3.4 on Red Hat 9) are not errors
+    - -DSPHINX_FLAGS=
   nodoc:
     - -DUSE_SPHINX=OFF
 
