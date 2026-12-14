@@ -16,6 +16,7 @@ depends:
 build-depends:
   common:
     - os@-sphinx-common
+    - if not enabled(no-doc): s-python3-sphinx-intl
     - s-cmake
 
 env:

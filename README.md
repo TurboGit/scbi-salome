@@ -59,6 +59,44 @@ your PATH you need to add it:
      libboost-system-dev
 ```
 
+For Rocky Linux 9, the CRB and EPEL repositories must be enabled:
+
+```
+ dnf install -y dnf-plugins-core epel-release
+ dnf config-manager --set-enabled crb
+```
+
+Then:
+
+```
+ dnf install -y autoconf automake bison blas-devel boost-chrono \
+    boost-date-time boost-devel boost-filesystem boost-graph boost-locale \
+    boost-regex boost-serialization boost-thread bzip2-devel cfitsio-devel \
+    CGAL-devel chrpath cmake cppunit-devel doxygen eigen3-devel \
+    expat-devel fftw-devel flex fmt-devel freeimage-devel freetype-devel \
+    freexl-devel ftgl-devel gcc gcc-c++ gcc-gfortran geos-devel git \
+    git-lfs gl2ps-devel glew-devel glfw-devel glibc-devel gmp-devel \
+    graphviz graphviz-devel json-c-devel lapack-devel libjpeg-turbo-devel \
+    libpng-devel libpq-devel libtirpc-devel libtool libuuid-devel \
+    libX11-devel libXcursor-devel libXext-devel libXft-devel libXi-devel \
+    libXinerama-devel libxml++-devel libxml2 libxml2-devel libXmu-devel \
+    libXpm-devel libXrandr-devel libXt-devel libyaml-devel libzstd-devel \
+    make mesa-libGLU-devel metis-devel mpfr-devel openblas-devel \
+    openmpi-devel openssl-devel patch pcre2-devel proj-devel python3 \
+    python3-babel python3-click python3-Cython python3-decorator \
+    python3-devel python3-distutils-extra python3-docutils python3-gitdb \
+    python3-GitPython python3-importlib-metadata python3-msgpack \
+    python3-numpydoc python3-pip python3-psutil python3-pyperclip \
+    python3-pyproj python3-pytest-runner python3-rich python3-setuptools \
+    python3-smmap python3-sphinx python3-sphinx_rtd_theme python3-toml \
+    python3-typing-extensions python3-zipp qt5-devel qt5-qtbase-devel \
+    qt5-qtsvg-devel qt5-qttools-devel qt5-qttools-libs-help \
+    qt5-qtx11extras-devel qt5-qtxmlpatterns qt5-qtxmlpatterns-devel \
+    qwt-qt5-devel rapidjson-devel scotch scotch-devel tbb-devel tcl-devel \
+    texlive texlive-collection-latexrecommended tk-devel wget xxhash-devel \
+    zlib-ng-devel
+```
+
 # Setup the locales
 
 Only needed if not already setup by the GNU/Linux

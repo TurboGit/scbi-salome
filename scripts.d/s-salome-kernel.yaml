@@ -24,7 +24,6 @@ depends:
   default:
     - os@-cppunit-dev
     - os@-graphviz-dev
-    - os@-graphviz-dev
     - os@-python3-psutil
     - os@-xml2-dev
     - s-python3-numpy
@@ -52,7 +51,7 @@ build-depends:
     - os@-doxygen
     - os@-graphviz
     - if not enabled(no-doc): os@-sphinx-common
-    - if not enabled(no-doc): os@-sphinx-intl
+    - if not enabled(no-doc): s-python3-sphinx-intl
     - s-swig
   mingw:
     - os@-cppunit-dev

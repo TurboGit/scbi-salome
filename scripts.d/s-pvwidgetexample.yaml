@@ -11,6 +11,7 @@ depends:
   - s-salome-configuration
 
 build-depends:
+  - if not enabled(no-doc): s-python3-sphinx-intl
   - s-cmake
 
 config: cmake -DCMAKE_INSTALL_PREFIX=$PREFIX ../src

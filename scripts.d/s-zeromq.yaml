@@ -3,7 +3,7 @@ plugin: s-zeromq
 archive:
   proxy: default
   options: none
-  protocol: ftp
+  protocol: curl
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: zeromq-$VERSION.tar.gz
 

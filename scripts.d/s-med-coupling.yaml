@@ -18,6 +18,7 @@ depends:
     - os@-metis-dev
     - os@-openblas-dev
     - os@-tirpc-dev
+    - s-python3-numpy
     - s-salome-configuration
   default:
     - s-med-file
@@ -35,7 +36,7 @@ build-depends:
     - os@-cppunit-dev
     - os@-python3-sphinx-rtd-theme
     - if not enabled(no-doc): os@-sphinx-common
-    - if not enabled(no-doc): os@-sphinx-intl
+    - if not enabled(no-doc): s-python3-sphinx-intl
     - s-swig
 
 env:
@@ -66,6 +67,9 @@ config-options:
     - -DMEDCOUPLING_USE_64BIT_IDS=ON
     - -DMEDCOUPLING_MICROMED=OFF
     - -DMEDCOUPLING_ENABLE_SHAPERECOGN=ON
+    #  Red Hat family: cblas.h and lapacke.h are in the OpenBLAS
+    #  sub-directory
+    - if exists(/usr/include/openblas/cblas.h): -DLAPACKE_INCLUDE_DIRS=/usr/include/openblas
     - if enabled(cmake-debug): -DSALOME_CMAKE_DEBUG=ON
     - if enabled(no-doc): -DMEDCOUPLING_BUILD_DOC=OFF
   mpi:

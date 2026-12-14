@@ -19,6 +19,7 @@ depends:
 
 build-depends:
   common:
+    - if not enabled(no-doc): s-python3-sphinx-intl
     - s-cmake
   default:
     - s-salome-bootstrap

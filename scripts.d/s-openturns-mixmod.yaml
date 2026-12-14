@@ -9,7 +9,7 @@ vcs:
 archive:
   proxy: default
   options: none
-  protocol: ftp
+  protocol: curl
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: openturns-${VERSION%|*}.tar.gz
   dir: otmixmod-${VERSION#*|}
@@ -41,6 +41,7 @@ config-options:
   - -DSWIG_DIR:FILEPATH=$(output swig -swiglib)
   - -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON
   - -DCMAKE_INSTALL_PREFIX=$PREFIX
+  - -DCMAKE_INSTALL_LIBDIR=lib
   - -DMIXMOD_LIBRARY=$MIXMOD_LIBRARY
   - -DMIXMOD_INCLUDE_DIR=$MIXMOD_INCLUDE_DIR
 

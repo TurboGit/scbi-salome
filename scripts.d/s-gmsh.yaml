@@ -9,7 +9,7 @@ vcs:
 archive:
   proxy: default
   options: none
-  protocol: ftp
+  protocol: curl
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: gmsh-$VERSION-source.tgz
 
@@ -34,6 +34,10 @@ env:
   - add-to-var CPLUS_INCLUDE_PATH $PREFIX/include
   - add-to-var LD_LIBRARY_PATH $PREFIX/lib
   - add-to-var PYTHONPATH $PREFIX/lib
+  #  Red Hat family: installed in lib64
+  - if exists($PREFIX/lib64):
+      - add-to-var LD_LIBRARY_PATH $PREFIX/lib64
+      - add-to-var PYTHONPATH $PREFIX/lib64
 
 config-options:
   - -DCMAKE_INSTALL_PREFIX=$PREFIX

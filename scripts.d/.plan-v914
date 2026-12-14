@@ -297,5 +297,5 @@ s-ifc-open-shell:v0.7.0
         s-python-modules:skip
 ] /mingw
 
-@on mingw use s-mesa/mingw-bin:#24.2.6
-@on mingw use s-paraview/mingw.gdal:#$PV_VERSION
+@on mgw use s-mesa/mingw-bin:#24.2.6
+@on mgw use s-paraview/mingw.gdal:#$PV_VERSION

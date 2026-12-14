@@ -9,7 +9,7 @@ vcs:
 archive:
   proxy: default
   options: none
-  protocol: ftp
+  protocol: curl
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: openturns-${VERSION%|*}.tar.gz
   dir: otrobopt-${VERSION#*|}
@@ -33,6 +33,7 @@ env:
 
 config-options:
   - -DCMAKE_INSTALL_PREFIX=$PREFIX
+  - -DCMAKE_INSTALL_LIBDIR=lib
   - -DPython_EXECUTABLE=$(command-path python$PYTHON_VERSION)
   - -DPython3_EXECUTABLE=$(command-path python$PYTHON_VERSION)
   - -DCMAKE_FIND_ROOT_PATH=ON

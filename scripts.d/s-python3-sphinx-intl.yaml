@@ -1,0 +1,18 @@
+plugin: s-python3-sphinx-intl
+
+inherit:
+  - from: s-install-python-module
+
+depends:
+  default:
+    - os@-python3
+    - os@-python3-babel
+    - os@-python3-click
+
+with-variants:
+  native:
+    packages:
+      - os@-sphinx-intl:[v]
+
+config-options:
+  - sphinx-intl==$(get-version)

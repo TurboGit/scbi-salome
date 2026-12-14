@@ -12,7 +12,7 @@ vcs:
 archive:
   proxy: default
   options: none
-  protocol: ftp
+  protocol: curl
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: assimulo-$VERSION.tar.gz
 
@@ -22,7 +22,7 @@ archive-sha256:
 build-depends:
   - os@-python3
   - s-python-modules
-  - cython3
+  - s-python3-cython
 
 env:
   - add-to-var LD_LIBRARY_PATH $PREFIX/lib

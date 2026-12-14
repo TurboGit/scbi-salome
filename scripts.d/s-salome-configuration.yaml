@@ -9,6 +9,9 @@ vcs:
 patches:
   _:
     - if ref =~ 9_7: fix-detection-of-hdf5.patch
+    #  the .pyc of files of the same name in a directory (__init__.py)
+    #  written by several targets at once with make -j
+    - salome-install-scripts-pyc.patch
   mingw:
     - configuration.msys2.patch
 

@@ -11,6 +11,7 @@ depends:
   - s-adao
 
 build-depends:
+  - if not enabled(no-doc): s-python3-sphinx-intl
   - s-cmake
   - s-py2cpp
 

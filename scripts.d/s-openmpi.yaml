@@ -8,8 +8,11 @@ with-variants:
       - set-var MPI_ROOT_DIR $(get-os-lib openmpi)
       - add-to-var MPI_LIB $(get-os-lib openmpi/lib/libmpi.so)
       - add-to-var MPI_CXX_LIB $(get-os-lib openmpi/lib/libmpi_cxx.so)
-      - add-to-var C_INCLUDE_PATH $(get-os-inc-dir openmpi/mpi.h)
-      - add-to-var CPLUS_INCLUDE_PATH $(get-os-inc-dir openmpi/mpi.h)
+      #  openmpi-x86_64 on the Red Hat family (other mpi.h may be found,
+      #  e.g. the one of MUMPS)
+      - set-var MPI_INCLUDE_DIR $(get-os-inc-dir openmpi*/mpi.h)
+      - add-to-var C_INCLUDE_PATH $MPI_INCLUDE_DIR
+      - add-to-var CPLUS_INCLUDE_PATH $MPI_INCLUDE_DIR
       - add-to-var PATH $(get-os-bin-dir mpicc)
   cronos:
     packages: []

@@ -9,3 +9,9 @@ post-install: |-
       make-dir $LDIR/site-packages
       copy $LDIR/dist-packages/* $LDIR/site-packages/.
       delete-tree $LDIR/dist-packages
+  #  Red Hat family: the modules with compiled code are installed in
+  #  lib64, the environments only use lib
+  L64DIR = $PREFIX/lib64/python$PYTHON_VERSION
+  if is-dir($L64DIR/site-packages):
+      make-dir $LDIR/site-packages
+      copy $L64DIR/site-packages/* $LDIR/site-packages/.

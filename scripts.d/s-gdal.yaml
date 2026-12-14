@@ -21,7 +21,7 @@ vcs:
 archive:
   proxy: default
   options: none
-  protocol: ftp
+  protocol: curl
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: gdal-$VERSION.tar.gz
 
@@ -32,10 +32,19 @@ patches:
 depends:
   common:
     - os@-cfitsio-dev
+    - os@-curl4-openssl-dev
+    - os@-expat-dev
     - os@-freexl-dev
     - os@-geos-dev
     - os@-json-c-dev
+    - os@-lzma-dev
+    - os@-pcre2-dev
     - os@-postgresql
+    - os@-sqlite3-dev
+    - os@-ssl-dev
+    - os@-xml2-dev
+    - os@-zlib1g-dev
+    - os@-zstd-dev
     - s-proj
     - s-netcdf
     - s-hdf5
@@ -51,6 +60,8 @@ build-depends:
 env:
   common:
     - set-var GDAL_ROOT_DIR $PREFIX
+    #  hint of FindGDAL (VTK)
+    - set-var GDAL_ROOT $PREFIX
     - set-var GDAL_INCLUDE_DIR $PREFIX/include
     - set-var GDAL_LIBRARY $PREFIX/lib
     - add-to-var C_INCLUDE_PATH $PREFIX/include
