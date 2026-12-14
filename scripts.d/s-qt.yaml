@@ -13,8 +13,9 @@ with-variants:
       - os@-qwt-qt5-dev
     env:
       - set-var QT5_ROOT_DIR /usr
-      - add-to-var CMAKE_PREFIX_PATH $QT5_ROOT_DIR/lib/$TARGET/cmake/Qt5
-      - add-to-var CMAKE_PREFIX_PATH $QT5_ROOT_DIR/lib/$TARGET/cmake/Qt5LinguistTools
+      #  /usr/lib/<target>/cmake on Debian, /usr/lib64/cmake on Red Hat
+      - add-to-var CMAKE_PREFIX_PATH $(get-os-lib-dir cmake/Qt5/Qt5Config.cmake)
+      - add-to-var CMAKE_PREFIX_PATH $(get-os-lib-dir cmake/Qt5LinguistTools/Qt5LinguistToolsConfig.cmake)
   mingw:
     packages:
       - os@-qtbase5-dev:[v]
