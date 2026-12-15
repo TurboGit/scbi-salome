@@ -1,7 +1,7 @@
 plugin: s-shaper-study
 
 functions:
-  s-shaper-study-salome-module:
+  salome-module:
     run: echo SHAPERSTUDY
 
 vcs:

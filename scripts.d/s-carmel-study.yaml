@@ -1,7 +1,7 @@
 plugin: s-carmel-study
 
 functions:
-  s-carmel-study-salome-module:
+  salome-module:
     run: echo CARMELSTUDY
 
 vcs:

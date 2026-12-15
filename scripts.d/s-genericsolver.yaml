@@ -1,7 +1,7 @@
 plugin: s-genericsolver
 
 functions:
-  s-genericsolver-salome-module:
+  salome-module:
     run: echo GENERICSOLVER
 
 vcs:

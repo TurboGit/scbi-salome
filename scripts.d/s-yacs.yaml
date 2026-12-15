@@ -1,11 +1,11 @@
 plugin: s-yacs
 
 functions:
-  s-yacs-ctest-dir:
+  ctest-dir:
     params:
       - PREFIX
     run: echo $PREFIX/bin/salome/test/yacs
-  s-yacs-salome-module:
+  salome-module:
     run: echo YACS
 
 vcs:

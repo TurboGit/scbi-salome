@@ -1,7 +1,7 @@
 plugin: s-hexablock-plugin
 
 functions:
-  s-hexablock-plugin-salome-module:
+  salome-module:
     run: echo HEXABLOCKPLUGIN
 
 vcs:

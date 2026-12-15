@@ -1,7 +1,7 @@
 plugin: s-atomsolv
 
 functions:
-  s-atomsolv-salome-module:
+  salome-module:
     run: echo ATOMSOLV
 
 vcs:

@@ -1,7 +1,7 @@
 plugin: s-salome-jobmanager
 
 functions:
-  s-salome-jobmanager-salome-module:
+  salome-module:
     run: echo JOBMANAGER
 
 vcs:

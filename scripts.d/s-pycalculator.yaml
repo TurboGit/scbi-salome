@@ -1,7 +1,7 @@
 plugin: s-pycalculator
 
 functions:
-  s-pycalculator-salome-module:
+  salome-module:
     run: echo PYCALCULATOR
 
 vcs:

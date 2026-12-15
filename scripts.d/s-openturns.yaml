@@ -1,7 +1,7 @@
 plugin: s-openturns
 
 functions:
-  s-openturns-ctest-dir:
+  ctest-dir:
     params:
       - PREFIX
     run: echo $PREFIX/bin/salome/test

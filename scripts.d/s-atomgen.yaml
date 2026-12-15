@@ -1,7 +1,7 @@
 plugin: s-atomgen
 
 functions:
-  s-atomgen-salome-module:
+  salome-module:
     run: echo ATOMGEN
 
 vcs:

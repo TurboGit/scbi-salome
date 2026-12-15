@@ -1,7 +1,7 @@
 plugin: s-med-coupling
 
 functions:
-  s-med-coupling-ctest-dir:
+  ctest-dir:
     params:
       - PREFIX
     run: echo $PREFIX/bin/salome/test

@@ -142,7 +142,7 @@ functions:
           export PYTHON_VERSION=$PYTHON_VERSION
           export SALOME_ON_DEMAND=HIDE
           export PYTHONIOENCODING=UTF_8
-      #  The tests of the modules (ctest-dir hook)
+      #  The tests of the modules (ctest-dir function)
       CTESTFILE = $SBINDIR/bin/salome/test/CTestTestfile.cmake
       #  (no environment for aggregated modules, build dependencies and
       #  meta-modules, except aggregates)
@@ -153,7 +153,7 @@ functions:
               if is-aggregate($M):
                   MODS = hook-output $M modules
               for S in $MODS:
-                  DIR = hook-output $S ctest-dir EDF/$M
+                  DIR = function-output $S ctest-dir EDF/$M
                   if not empty($DIR):
                       LINE = "SUBDIRS(../../../../../$DIR)"
                       if not ok("grep -q -F -x \"$LINE\" $CTESTFILE"):

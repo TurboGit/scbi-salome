@@ -1,11 +1,11 @@
 plugin: s-gmsh-plugin
 
 functions:
-  s-gmsh-plugin-ctest-dir:
+  ctest-dir:
     params:
       - PREFIX
     run: echo $PREFIX/bin/salome/test
-  s-gmsh-plugin-salome-module:
+  salome-module:
     run: echo GMSHPLUGIN
 
 vcs:

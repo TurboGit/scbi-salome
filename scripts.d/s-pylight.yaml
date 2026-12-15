@@ -1,7 +1,7 @@
 plugin: s-pylight
 
 functions:
-  s-pylight-salome-module:
+  salome-module:
     run: echo PYLIGHT
 
 vcs:

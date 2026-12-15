@@ -1,7 +1,7 @@
 plugin: s-paravisaddons-common
 
 functions:
-  s-paravisaddons-common-ctest-dir:
+  ctest-dir:
     params:
       - PREFIX
     run: echo $PREFIX/bin/salome/test

@@ -1,11 +1,11 @@
 plugin: s-blsurf-plugin
 
 functions:
-  s-blsurf-plugin-ctest-dir:
+  ctest-dir:
     params:
       - PREFIX
     run: echo $PREFIX/bin/salome/test
-  s-blsurf-plugin-salome-module:
+  salome-module:
     run: echo BLSURFPLUGIN
 
 vcs:

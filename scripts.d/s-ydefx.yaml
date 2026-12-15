@@ -1,11 +1,11 @@
 plugin: s-ydefx
 
 functions:
-  s-ydefx-ctest-dir:
+  ctest-dir:
     params:
       - PREFIX
     run: echo $PREFIX/bin/salome/test
-  s-ydefx-salome-module:
+  salome-module:
     run: echo YDEFX
 
 vcs:

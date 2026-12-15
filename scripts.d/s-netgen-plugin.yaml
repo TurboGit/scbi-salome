@@ -1,7 +1,7 @@
 plugin: s-netgen-plugin
 
 functions:
-  s-netgen-plugin-salome-module:
+  salome-module:
     run: echo NETGENPLUGIN
 
 vcs:

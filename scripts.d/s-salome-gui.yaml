@@ -1,7 +1,7 @@
 plugin: s-salome-gui
 
 functions:
-  s-salome-gui-salome-module:
+  salome-module:
     run: echo GUI
 
 vcs:

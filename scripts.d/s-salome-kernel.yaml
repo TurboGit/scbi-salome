@@ -1,11 +1,11 @@
 plugin: s-salome-kernel
 
 functions:
-  s-kernel-ctest-dir:
+  ctest-dir:
     params:
       - PREFIX
     run: echo $PREFIX/bin/salome/test/kernel
-  s-salome-kernel-salome-module:
+  salome-module:
     run: echo KERNEL
 
 vcs:

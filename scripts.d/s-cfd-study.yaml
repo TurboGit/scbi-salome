@@ -1,7 +1,7 @@
 plugin: s-cfd-study
 
 functions:
-  s-cfd-study-salome-module:
+  salome-module:
     run: echo CFDSTUDY
 
 vcs:

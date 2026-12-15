@@ -1,11 +1,11 @@
 plugin: s-geom
 
 functions:
-  s-geom-ctest-dir:
+  ctest-dir:
     params:
       - PREFIX
     run: echo $PREFIX/bin/salome/test
-  s-geom-salome-module:
+  salome-module:
     run: echo GEOM
 
 vcs:

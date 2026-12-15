@@ -1,7 +1,7 @@
 plugin: s-light
 
 functions:
-  s-light-salome-module:
+  salome-module:
     run: echo LIGHT
 
 vcs:

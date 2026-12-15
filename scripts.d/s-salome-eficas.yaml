@@ -1,7 +1,7 @@
 plugin: s-salome-eficas
 
 functions:
-  s-salome-eficas-salome-module:
+  salome-module:
     run: echo EFICAS
 
 vcs:

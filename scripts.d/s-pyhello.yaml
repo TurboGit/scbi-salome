@@ -1,7 +1,7 @@
 plugin: s-pyhello
 
 functions:
-  s-pyhello-salome-module:
+  salome-module:
     run: echo PYHELLO
 
 vcs:
