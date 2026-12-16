@@ -21,6 +21,7 @@ variants:
     - pytidylib
     - smmap
     - statsmodels
+    - fmu
     - pyperclip  # for PyCD (? Add only when Carmel Study is built)
     - numexpr  # for PyCD
 
@@ -73,6 +74,8 @@ modules:
     - s-python3-wand
   xlutils:
     - s-python3-xlutils
+  fmu:
+    - s-python3-fmu
 
 aggregate: recursive
 
