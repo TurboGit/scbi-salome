@@ -28,9 +28,7 @@ config-options:
   - -DPython_EXECUTABLE=$(command-path python$PYTHON_VERSION)
   - -DPython3_EXECUTABLE=$(command-path python$PYTHON_VERSION)
 
-config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

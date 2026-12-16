@@ -48,8 +48,7 @@ config-options:
   - -DGDAL_ROOT_DIR=$GDAL_ROOT_DIR
 
 config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+  cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

@@ -65,9 +65,7 @@ config-options:
     - -DSALOME_USE_MPI=ON
     - -DCMAKE_CXX_COMPILER=$(get-os-bin mpicxx)
 
-config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

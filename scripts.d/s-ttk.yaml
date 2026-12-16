@@ -156,9 +156,7 @@ config-options:
   - -DVTK_MODULE_ENABLE_ttkTableDataSelector:STRING=YES
   - -DVTK_MODULE_ENABLE_ttkTableDistanceMatrix:STRING=YES
 
-config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

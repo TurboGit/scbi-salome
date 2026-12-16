@@ -62,9 +62,7 @@ config-options:
     - -DPARAVIEW_PLUGIN_ENABLE_TorseurCIH=YES
     - -DPARAVIEW_PLUGIN_ENABLE_ZJFilterPlugin=YES
 
-config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

@@ -75,8 +75,7 @@ pre-config:
 config:
   autotools: ./configure --prefix=$PREFIX --with-occ=${CASROOT} --disable-openmp CXXFLAGS="${CXXFLAGS} -O2 -m64 -std=c++0x"
   cmake: |-
-    OPTIONS = config-options
-    cmake $OPTIONS ../src
+    cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

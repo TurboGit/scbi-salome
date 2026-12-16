@@ -55,8 +55,7 @@ config-options:
   - -DENABLE_OPENMP=ON
 
 config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+  cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

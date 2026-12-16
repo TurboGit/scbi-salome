@@ -71,9 +71,7 @@ config-options:
   - -Dsoversion:BOOL=ON
   - -Ddataframe:BOOL=ON
 
-config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

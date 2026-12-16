@@ -29,9 +29,7 @@ config-options:
     - -DCMAKE_BUILD_TYPE=$(get-build-type CMAKE Release)
     - -DCMAKE_PREFIX_PATH=$SCBI_BDIR/install
 
-config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

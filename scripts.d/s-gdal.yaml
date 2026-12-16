@@ -116,8 +116,7 @@ config-options:
 
 config:
   _: |-
-    OPTIONS = config-options
-    cmake $OPTIONS ../src
+    cmake $(config-options) ../src
   mingw: |-
     PYTHONBIN = command-path python
     CONFIGURE_FLAGS = ""

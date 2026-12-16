@@ -72,8 +72,7 @@ config-options:
     - -Dtbb_LIBRARY_RELEASE:FILEPATH=${TBBLIB}
 
 config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+  cmake $(config-options) ../src
 
 post-config:
   mingw: |-

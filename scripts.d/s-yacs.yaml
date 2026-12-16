@@ -55,9 +55,7 @@ config-options:
   - if enabled(no-doc): -DSALOME_BUILD_DOC=OFF
   - if enabled(cmake-debug): -DSALOME_CMAKE_DEBUG=ON
 
-config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

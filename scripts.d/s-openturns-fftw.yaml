@@ -44,8 +44,7 @@ config-options:
   - -DBUILD_DOC=OFF
 
 config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+  cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

@@ -103,11 +103,9 @@ config-options:
 
 config:
   _: |-
-    OPTIONS = config-options
-    cmake $OPTIONS ../src
+    cmake $(config-options) ../src
   mingw: |-
-    OPTIONS = config-options
-    CFLAGS="$CFLAGS -Wall -Wextra -Wpedantic -Wshadow -D_GLIBCXX_ASSERTIONS -Wno-deprecated-declarations -Wno-calloc-transposed-args" cmake $OPTIONS ../src
+    CFLAGS="$CFLAGS -Wall -Wextra -Wpedantic -Wshadow -D_GLIBCXX_ASSERTIONS -Wno-deprecated-declarations -Wno-calloc-transposed-args" cmake $(config-options) ../src
 
 build:
   _: make -j$SCBI_JOBS

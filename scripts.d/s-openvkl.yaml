@@ -45,9 +45,7 @@ config-options:
   - -DCMAKE_C_COMPILER=clang-${SCBI_CLANG_VERSION}
   - -DCMAKE_CXX_COMPILER=clang++
 
-config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

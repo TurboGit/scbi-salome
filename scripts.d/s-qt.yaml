@@ -124,9 +124,7 @@ config-options:
   - -xkbcommon
   - -qt-libpng
 
-config: |-
-  OPTIONS = config-options
-  ../src/configure $OPTIONS
+config: ../src/configure $(config-options)
 
 build: make -j$SCBI_JOBS
 

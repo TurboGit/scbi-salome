@@ -48,11 +48,9 @@ config-options:
 
 config:
   _: |-
-    OPTIONS = config-options
-    cmake $OPTIONS ../src
+    cmake $(config-options) ../src
   mingw: |-
-    OPTIONS = config-options
-    CXXFLAGS="$CXXFLAGS -w -Wno-register" cmake $OPTIONS ../src
+    CXXFLAGS="$CXXFLAGS -w -Wno-register" cmake $(config-options) ../src
 
 build:
   _: make -j$SCBI_JOBS

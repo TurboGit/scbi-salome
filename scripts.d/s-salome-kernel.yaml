@@ -112,9 +112,7 @@ config-options:
     - -DCMAKE_C_FLAGS=-Wno-incompatible-pointer-types -Wno-implicit-function-declaration
     - -DCMAKE_CXX_FLAGS=-Wno-incompatible-pointer-types -Wno-implicit-function-declaration
 
-config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+config: cmake $(config-options) ../src
 
 build:
   _: make -j$SCBI_JOBS

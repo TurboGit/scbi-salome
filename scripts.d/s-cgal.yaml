@@ -59,8 +59,7 @@ config-options:
   - -DBOOST_ROOT=$BOOSTDIR
 
 config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+  cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

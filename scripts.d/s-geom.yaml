@@ -63,8 +63,7 @@ config-options:
     - -DSALOME_GEOM_USE_OPENCV=ON
 
 config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+  cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

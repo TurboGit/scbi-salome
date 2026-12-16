@@ -32,8 +32,7 @@ config-options:
   - -DUSE_SPHINX=OFF
 
 config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+  cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

@@ -17,9 +17,7 @@ config-options:
   - -nomake examples
   - -nomake tests
 
-config: |-
-  OPTIONS = config-options
-  ../src/qtbase/configure $OPTIONS
+config: ../src/qtbase/configure $(config-options)
 
 build: make qmake_all -j$SCBI_JOBS
 

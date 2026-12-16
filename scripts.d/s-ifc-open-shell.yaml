@@ -53,8 +53,7 @@ config-options:
     - -DSWIG_EXECUTABLE:PATH=$(command-path swig)
 
 config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src/cmake
+  cmake $(config-options) ../src/cmake
 
 build: make -j$SCBI_HALF_JOBS
 

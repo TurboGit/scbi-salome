@@ -79,9 +79,7 @@ config-options:
   nodoc:
     - -DUSE_SPHINX=OFF
 
-config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

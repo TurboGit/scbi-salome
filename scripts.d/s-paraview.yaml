@@ -268,12 +268,8 @@ config-options:
     - -DVRPN_INCLUDE_DIR=$VRPN_ROOT_DIR/include
 
 config:
-  _: |-
-    OPTIONS = config-options
-    cmake $OPTIONS ../src
-  mingw: |-
-    OPTIONS = config-options
-    CXXFLAGS="$CXXFLAGS -w -Wno-register" cmake $OPTIONS ../src
+  _: cmake $(config-options) ../src
+  mingw: CXXFLAGS="$CXXFLAGS -w -Wno-register" cmake $(config-options) ../src
 
 build:
   _: make -j$SCBI_JOBS

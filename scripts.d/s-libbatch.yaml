@@ -37,8 +37,7 @@ config-options:
     - -DPTHREAD_LIBRARY=${MINGW_PREFIX}/lib/libpthread.dll.a
 
 config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+  cmake $(config-options) ../src
 
 build:
   _: make -j$SCBI_JOBS

@@ -90,8 +90,7 @@ config-options:
     - if not empty($SCOTCH_LIBRARIES): -DSCOTCH_LIBRARIES=$SCOTCH_LIBRARIES
 
 config: |-
-  OPTIONS = config-options
-  cmake $OPTIONS ../src
+  cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 
