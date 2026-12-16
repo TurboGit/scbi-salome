@@ -44,8 +44,8 @@ depends:
   - os@-xxhash-dev
 
 build-depends:
-  - s-cmake
   - os@-dpkg-dev
+  - s-cmake
 
 env:
   - set-var CLING_STANDARD_PCH none

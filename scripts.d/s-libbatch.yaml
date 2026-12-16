@@ -36,8 +36,7 @@ config-options:
     - -DPYTHON_ROOT_DIR=${MINGW_PREFIX}
     - -DPTHREAD_LIBRARY=${MINGW_PREFIX}/lib/libpthread.dll.a
 
-config: |-
-  cmake $(config-options) ../src
+config: cmake $(config-options) ../src
 
 build:
   _: make -j$SCBI_JOBS

@@ -60,8 +60,7 @@ config-options:
   - -DWITH_GTK:BOOL=OFF
   - -DWITH_GSTREAMER:BOOL=OFF
 
-config: |-
-  cmake $(config-options) ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

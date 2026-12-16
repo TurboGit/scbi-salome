@@ -58,8 +58,7 @@ config-options:
   - -DWITH_GMPXX:BOOL=OFF
   - -DBOOST_ROOT=$BOOSTDIR
 
-config: |-
-  cmake $(config-options) ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

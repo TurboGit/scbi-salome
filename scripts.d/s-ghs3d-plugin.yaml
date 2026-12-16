@@ -46,8 +46,7 @@ config-options:
   mpi:
     - -DCMAKE_CXX_COMPILER=$(get-os-bin mpicxx)
 
-config: |-
-  cmake $(config-options) ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

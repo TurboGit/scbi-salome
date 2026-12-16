@@ -30,8 +30,7 @@ config-options:
     - if enabled(cmake-debug): -DSALOME_CMAKE_DEBUG=ON
     - -DCMAKE_BUILD_TYPE=$(get-build-type CMAKE Release)
 
-config: |-
-  cmake $(config-options) ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

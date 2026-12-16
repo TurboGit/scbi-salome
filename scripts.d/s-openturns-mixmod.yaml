@@ -45,8 +45,7 @@ config-options:
   - -DMIXMOD_LIBRARY=$MIXMOD_LIBRARY
   - -DMIXMOD_INCLUDE_DIR=$MIXMOD_INCLUDE_DIR
 
-config: |-
-  cmake $(config-options) ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

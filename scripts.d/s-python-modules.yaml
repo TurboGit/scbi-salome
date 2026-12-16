@@ -30,6 +30,8 @@ modules:
     - s-python3-buildingspy
   fmpy:
     - s-python3-fmpy
+  fmu:
+    - s-python3-fmu
   gitdb:
     - s-python3-gitdb
   gitpython:
@@ -74,8 +76,6 @@ modules:
     - s-python3-wand
   xlutils:
     - s-python3-xlutils
-  fmu:
-    - s-python3-fmu
 
 aggregate: recursive
 

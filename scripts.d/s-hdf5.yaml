@@ -138,10 +138,8 @@ config-options:
     - -DALLOW_UNSUPPORTED=ON
 
 config:
-  _: |-
-    cmake $(config-options) ../src
-  mingw: |-
-    CFLAGS="$CFLAGS -Wno-implicit-function-declaration" cmake $(config-options) ../src
+  _: cmake $(config-options) ../src
+  mingw: CFLAGS="$CFLAGS -Wno-implicit-function-declaration" cmake $(config-options) ../src
 
 build:
   _: make -j$SCBI_JOBS

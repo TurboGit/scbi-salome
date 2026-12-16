@@ -57,8 +57,7 @@ config-options:
     - CFLAGS=-O2 -m64
     - CXXFLAGS=-O2 -m64
 
-config: |-
-  ../src/configure $(config-options)
+config: ../src/configure $(config-options)
 
 build: make -j$SCBI_JOBS
 

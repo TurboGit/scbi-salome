@@ -102,10 +102,8 @@ config-options:
     - -DSWIG_COMPILE_FLAGS=-O1 -Wno-unused-parameter -Wno-shadow
 
 config:
-  _: |-
-    cmake $(config-options) ../src
-  mingw: |-
-    CFLAGS="$CFLAGS -Wall -Wextra -Wpedantic -Wshadow -D_GLIBCXX_ASSERTIONS -Wno-deprecated-declarations -Wno-calloc-transposed-args" cmake $(config-options) ../src
+  _: cmake $(config-options) ../src
+  mingw: CFLAGS="$CFLAGS -Wall -Wextra -Wpedantic -Wshadow -D_GLIBCXX_ASSERTIONS -Wno-deprecated-declarations -Wno-calloc-transposed-args" cmake $(config-options) ../src
 
 build:
   _: make -j$SCBI_JOBS

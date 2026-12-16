@@ -123,10 +123,8 @@ config-options:
     - -DCMAKE_CXX_FLAGS=-Wno-incompatible-pointer-types -Wno-implicit-function-declaration -fpermissive
 
 config:
-  _: |-
-    cmake $(config-options) ../src
-  mingw: |-
-    cmake -G "MSYS Makefiles" $(config-options) ../src
+  _: cmake $(config-options) ../src
+  mingw: cmake -G "MSYS Makefiles" $(config-options) ../src
 
 build:
   _: make -j$SCBI_JOBS

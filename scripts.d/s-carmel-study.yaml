@@ -10,9 +10,6 @@ vcs:
   protocol: git
   url: https://gitlab.univ-lille.fr/loic.chevallier/carmelstudy.git
 
-build-depends:
-  - s-cmake
-
 depends:
   - s-qt
   - s-pyqt
@@ -20,6 +17,9 @@ depends:
   - s-med-coupling
   - s-pycd
   - s-python-modules
+
+build-depends:
+  - s-cmake
 
 env:
   - set-var CARMELSTUDY_ROOT_DIR $PREFIX

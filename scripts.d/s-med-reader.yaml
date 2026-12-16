@@ -38,8 +38,7 @@ config-options:
   mpi:
     - -DSALOME_USE_MPI=ON
 
-config: |-
-  cmake $(config-options) ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

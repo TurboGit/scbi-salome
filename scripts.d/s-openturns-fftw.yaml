@@ -43,8 +43,7 @@ config-options:
   - -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON
   - -DBUILD_DOC=OFF
 
-config: |-
-  cmake $(config-options) ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

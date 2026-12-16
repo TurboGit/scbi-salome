@@ -20,8 +20,8 @@ patches:
 depends:
   - os@-boost-system-dev
   - os@-python3-dev
-  - os@-xt-dev
   - os@-xcursor-dev
+  - os@-xt-dev
   - s-eigen
   - s-qt
   - s-embree

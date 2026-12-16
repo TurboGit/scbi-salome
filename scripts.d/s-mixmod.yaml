@@ -40,8 +40,7 @@ config-options:
   - -DMIXMOD_BUILD_CLI=ON
   - -DMIXMOD_ENABLE_OPENMP=ON
 
-config: |-
-  cmake $(config-options) ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

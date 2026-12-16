@@ -115,8 +115,7 @@ config-options:
   - -DGDAL_USE_BLOSC_INTERNAL:BOOL=ON
 
 config:
-  _: |-
-    cmake $(config-options) ../src
+  _: cmake $(config-options) ../src
   mingw: |-
     PYTHONBIN = command-path python
     CONFIGURE_FLAGS = ""

@@ -47,8 +47,7 @@ config-options:
   - if enabled(cmake-debug): -DSALOME_CMAKE_DEBUG=ON
   - -DGDAL_ROOT_DIR=$GDAL_ROOT_DIR
 
-config: |-
-  cmake $(config-options) ../src
+config: cmake $(config-options) ../src
 
 build: make -j$SCBI_JOBS
 

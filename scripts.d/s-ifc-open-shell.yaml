@@ -52,8 +52,7 @@ config-options:
     - -DOCC_LIBRARY_DIR=$CAS_ROOT_DIR/lib
     - -DSWIG_EXECUTABLE:PATH=$(command-path swig)
 
-config: |-
-  cmake $(config-options) ../src/cmake
+config: cmake $(config-options) ../src/cmake
 
 build: make -j$SCBI_HALF_JOBS
 

@@ -227,6 +227,8 @@ modules:
     - s-topiivol
     - s-component
     - s-cgal
+  carmel:
+    - s-carmel-study
   cfd:
     - s-coolprop
     - s-libccmio
@@ -243,8 +245,6 @@ modules:
     - s-scalapack
     - s-gotm
     - s-aed2
-  carmel:
-    - s-carmel-study
   mingw:
     - s-paraview
     - s-salome-kernel

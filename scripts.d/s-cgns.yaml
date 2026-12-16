@@ -47,10 +47,8 @@ config-options:
     - -DCGNS_ENABLE_64BIT=OFF
 
 config:
-  _: |-
-    cmake $(config-options) ../src
-  mingw: |-
-    CXXFLAGS="$CXXFLAGS -w -Wno-register" cmake $(config-options) ../src
+  _: cmake $(config-options) ../src
+  mingw: CXXFLAGS="$CXXFLAGS -w -Wno-register" cmake $(config-options) ../src
 
 build:
   _: make -j$SCBI_JOBS
