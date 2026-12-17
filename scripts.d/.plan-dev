@@ -288,7 +288,6 @@ s-coolprop:#6.4.3
         s-python3-pyperclip/auto:1.9.0
         s-python3-smmap/auto:5.0.0
 
-        # the OS packages use HDF5 1.12, SALOME builds HDF5 1.14
         s-cgns:#4.2.0
         s-gdal:#3.7.1
         s-netcdf/default:#4.9.2
