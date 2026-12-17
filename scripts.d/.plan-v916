@@ -145,9 +145,7 @@ s-coolprop:#6.4.3
         s-geom/default.opencv
         s-atomgen
         s-atomic
-        s-blsurf-plugin
         s-gmsh-plugin
-        s-hybrid-plugin
         s-hexotic-plugin
         s-netgen-plugin
         s-shaper-study
