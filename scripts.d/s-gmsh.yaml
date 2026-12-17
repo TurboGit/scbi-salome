@@ -24,6 +24,9 @@ patches:
 depends:
   - s-occt
   - s-cgns
+  #  MED and CGNS support need HDF5
+  - s-hdf5
+  - s-med-file
 
 build-depends:
   - s-cmake
@@ -39,6 +42,11 @@ env:
   - if exists($PREFIX/lib64):
       - add-to-var LD_LIBRARY_PATH $PREFIX/lib64
       - add-to-var PYTHONPATH $PREFIX/lib64
+
+build-env:
+  #  where Gmsh looks for the MED and CGNS libraries (lib/, include/)
+  - set-var MED3HOME $MEDFILE_ROOT_DIR
+  - set-var CGNS_ROOT $CGNS_ROOT_DIR
 
 config-options:
   - -DCMAKE_INSTALL_PREFIX=$PREFIX
