@@ -116,6 +116,8 @@ config-options:
     - -DBUILD_SHARED_LIBS=ON
     - -DHDF5_ENABLE_Z_LIB_SUPPORT=ON
     - -DHDF5_ALLOW_EXTERNAL_SUPPORT=ON
+    - -DHDF5_ENABLE_THREADSAFE:BOOL=OFF
+    - -DALLOW_UNSUPPORTED:BOOL=ON
   mingw:
     - -DCMAKE_DLL_NAME_WITH_SOVERSION=ON
     - -DBUILD_TESTING=ON
@@ -130,7 +132,6 @@ config-options:
     - -DCMAKE_CXX_COMPILER=$(command-path mpicxx)
     - -DCMAKE_C_COMPILER=$(command-path mpicc)
     - -DHDF5_BUILD_JAVA:BOOL=OFF
-    - -DHDF5_ENABLE_THREADSAFE:BOOL=OFF
     - -DHDF5_BUILD_TOOLS=ON
   permissive:
     - -DCMAKE_C_FLAGS=-Wno-incompatible-pointer-types -Wno-implicit-function-declaration
