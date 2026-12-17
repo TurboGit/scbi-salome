@@ -21,11 +21,17 @@ build-env:
   - unset-var HDF5_DIR
   - set-var HDF5_INCLUDEDIR $HDF5_INC
   - set-var HDF5_LIBDIR $HDF5_LIB
+  #  pip builds h5py against the last numpy for the Python version, which
+  #  sets the oldest numpy it runs with (1.23 for numpy 2.4): numpy 1.19
+  #  and later, whatever the numpy of the build
+  - set-var CFLAGS $CFLAGS -DNPY_TARGET_VERSION=NPY_1_19_API_VERSION
 
 config-options:
   - h5py==$(get-version)
   #  not the binary wheel: it bundles its own HDF5 library
   - --no-binary=h5py
+  #  nor a wheel built before (other HDF5, other flags)
+  - --no-cache-dir
 
 wrapup: |-
   #  check that h5py uses the HDF5 of s-hdf5 (built or native): the
