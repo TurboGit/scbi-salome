@@ -12,5 +12,53 @@ depends:
   - s-python3-numpy
   - s-hdf5
 
+build-env:
+  #  replaces the one of s-install-python-module
+  - add-to-var PYTHONPATH $PREFIX/lib/python$PYTHON_VERSION/site-packages
+  #  h5py is built against the HDF5 of s-hdf5 (and linked with its
+  #  directory as RPATH); HDF5_DIR is a prefix for h5py, not the lib
+  #  directory, and cannot be given with HDF5_INCLUDEDIR/HDF5_LIBDIR
+  - unset-var HDF5_DIR
+  - set-var HDF5_INCLUDEDIR $HDF5_INC
+  - set-var HDF5_LIBDIR $HDF5_LIB
+
 config-options:
   - h5py==$(get-version)
+  #  not the binary wheel: it bundles its own HDF5 library
+  - --no-binary=h5py
+
+wrapup: |-
+  #  check that h5py uses the HDF5 of s-hdf5 (built or native): the
+  #  library loaded and its version
+  write-raw h5py-check.py:
+      import os, re, sys
+      import h5py
+      lib_dir, inc_dirs = sys.argv[1], sys.argv[2]
+      def hdf5_lib(path):
+          name = os.path.basename(path)
+          return (re.match(r"libhdf5([-_.]|$)", name)
+                  and not re.search(r"_(hl|cpp|fortran|java)", name))
+      expected = os.path.realpath(os.path.join(lib_dir, "libhdf5.so"))
+      with open("/proc/self/maps") as maps:
+          loaded = {os.path.realpath(line.split()[-1]) for line in maps
+                    if "/" in line and hdf5_lib(line.split()[-1])}
+      print("h5py %s, HDF5 %s, library: %s"
+            % (h5py.__version__, h5py.version.hdf5_version,
+               " ".join(sorted(loaded))))
+      ok = True
+      if loaded != {expected}:
+          print("error: h5py must load %s only" % expected)
+          ok = False
+      for inc in inc_dirs.split(os.pathsep):
+          conf = os.path.join(inc, "H5pubconf.h")
+          if os.path.isfile(conf):
+              with open(conf) as f:
+                  m = re.search(r'#define H5_VERSION "([0-9.]+)', f.read())
+              if m and m.group(1) != h5py.version.hdf5_version:
+                  print("error: HDF5 %s used, %s in %s"
+                        % (h5py.version.hdf5_version, m.group(1), conf))
+                  ok = False
+              break
+      sys.exit(0 if ok else 1)
+  if is-file(/proc/self/maps):
+      python3 h5py-check.py $HDF5_LIB $HDF5_INC
