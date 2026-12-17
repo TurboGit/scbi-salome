@@ -10,6 +10,7 @@ with-variants:
 
 depends:
   - s-python3-numpy
+  - s-hdf5
 
 config-options:
   - h5py==$(get-version)
