@@ -1,0 +1,15 @@
+EFICAS: no search of SIP and PyQt5 at build time.
+
+No .sip file and no form (.ui) to generate: only its Python code uses
+PyQt5, when it runs.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -112,7 +112,6 @@ IF(NOT SALOME_GUI_BUILD_WITH_QT5)
+   FIND_PACKAGE(SalomePyQt4 REQUIRED)
+ ELSE()
+   FIND_PACKAGE(SalomeQt5 REQUIRED)
+-  FIND_PACKAGE(SalomePyQt5 REQUIRED)
+ ENDIF()
+ 
+ # Detection summary:
