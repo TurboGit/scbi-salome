@@ -1,0 +1,48 @@
+plugin: s-cminpack
+
+with-variants:
+  native:
+    packages:
+      - os@-cminpack-dev:[v]
+
+vcs:
+  proxy: default
+  options: none
+  protocol: git
+  url: https://github.com/devernay/cminpack.git
+
+archive:
+  proxy: default
+  options: none
+  protocol: curl
+  url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
+  file: cminpack-$VERSION.tar.gz
+
+archive-sha256:
+  - 0a4f34a1ba2a63c1aa7dc1f73bdd78d511d056a91fd93bfb7790ad66124b09f5  cminpack-1.3.11.tar.gz
+
+build-depends:
+  - if cross: c-sandbox
+  - host@s-cmake
+
+env:
+  - set-var CMINPACK_ROOT_DIR $PREFIX
+  - add-to-var PATH $PREFIX/bin
+  - add-to-var LD_LIBRARY_PATH $PREFIX/lib
+  - add-to-var CMAKE_PREFIX_PATH $PREFIX
+
+config-options:
+  - -DCMAKE_INSTALL_PREFIX=$PREFIX
+  - -DCMAKE_INSTALL_LIBDIR=lib
+  - -DCMAKE_BUILD_TYPE=$(get-build-type CMAKE Release)
+  - -DBUILD_SHARED_LIBS=ON
+  - -DBUILD_EXAMPLES=OFF
+  - -DUSE_BLAS=OFF
+
+config: cmake $(config-options) ../src
+
+build: cmake --build . -j$SCBI_JOBS
+
+install: cmake --install .
+
+prefix: NONE
