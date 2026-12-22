@@ -6,6 +6,10 @@ vcs:
   protocol: git
   url: https://github.com/SalomePlatform/adao_interface
 
+patches:
+  - adao-interface-references.patch
+  - adao-interface-test.patch
+
 depends:
   - s-salome-configuration
   - s-adao

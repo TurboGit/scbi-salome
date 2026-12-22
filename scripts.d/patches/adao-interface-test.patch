@@ -1,0 +1,82 @@
+C++ interface of ADAO: its test program: GIL and references.
+
+AdaoExchangeLayer::init() releases the GIL, then the test builds Python
+lists and destroys Python objects without it: a crash with a recent Python
+(no thread state). It also gives py2cpp::PyPtr, which releases it, a
+reference it does not own: the list is freed twice. The test program only. Not specific to Windows.
+
+--- a/TestAdaoHelper.cxx
++++ b/TestAdaoHelper.cxx
+@@ -40,6 +40,7 @@
+ public:
+   Visitor2(PyObject *context):_context(context)
+   {
++    AutoGIL agil;
+     std::vector< std::vector<double> > bounds{ {0., 10.}, {3., 13.}, {1.5, 15.5} };
+     std::vector< double > Xb{5.,7.,9.};
+     py2cpp::PyPtr boundsPy(py2cpp::toPyPtr(bounds));
+@@ -96,6 +97,7 @@
+ public:
+   VisitorCruePython(PyObject *context):_context(context)
+   {
++    AutoGIL agil;
+     {//case.set( 'Background',          Vector=thetaB)
+       std::vector< double > Xb{ 20. };//thetaB
+       py2cpp::PyPtr XbPy(py2cpp::toPyPtr(Xb));
+--- a/TestAdaoExchange.cxx
++++ b/TestAdaoExchange.cxx
+@@ -39,7 +39,9 @@
+   NonParallelFunctor(std::function< std::vector<double>(const std::vector<double>&) > cppFunction):_cpp_function(cppFunction) { }
+   PyObject *operator()(PyObject *inp) const
+   {
+-    PyGILState_STATE gstate(PyGILState_Ensure());
++    // released after the destruction of the Python objects below
++    struct GilHolder { PyGILState_STATE state; ~GilHolder() { PyGILState_Release(state); } } holder{PyGILState_Ensure()};
++    PyGILState_STATE& gstate(holder.state);
+     PyObjectRAII iterator(PyObjectRAII::FromNew(PyObject_GetIter(inp)));
+     if(iterator.isNull())
+       throw AdaoExchangeLayerException("Input object is not iterable !");
+@@ -86,7 +88,6 @@
+       }
+     //PyObject *tmp(PyObject_Repr(ret));
+     // std::cerr << PyUnicode_AsUTF8(tmp) << std::endl;
+-    PyGILState_Release(gstate);
+     return ret.retn();
+   }
+ private:
+@@ -149,7 +150,7 @@
+   PyObjectRAII optimum_4_py2cpp(NumpyToListWaitingForPy2CppManagement(optimum));
+   std::vector<double> vect;
+   {
+-    py2cpp::PyPtr obj(optimum_4_py2cpp);
++    py2cpp::PyPtr obj(optimum_4_py2cpp.retn());
+     py2cpp::fromPyPtr(obj,vect);
+   }
+   CPPUNIT_ASSERT_EQUAL(3,(int)vect.size());
+@@ -207,7 +208,7 @@
+     PyObjectRAII optimum_4_py2cpp(NumpyToListWaitingForPy2CppManagement(optimum));
+     std::vector<double> vect;
+     {
+-      py2cpp::PyPtr obj(optimum_4_py2cpp);
++      py2cpp::PyPtr obj(optimum_4_py2cpp.retn());
+       py2cpp::fromPyPtr(obj,vect);
+     }
+     CPPUNIT_ASSERT_EQUAL(3,(int)vect.size());
+@@ -264,7 +265,7 @@
+   PyObjectRAII optimum_4_py2cpp(NumpyToListWaitingForPy2CppManagement(optimum));
+   std::vector<double> vect;
+   {
+-    py2cpp::PyPtr obj(optimum_4_py2cpp);
++    py2cpp::PyPtr obj(optimum_4_py2cpp.retn());
+     py2cpp::fromPyPtr(obj,vect);
+   }
+   CPPUNIT_ASSERT_EQUAL(3,(int)vect.size());
+@@ -305,7 +306,7 @@
+   PyObjectRAII optimum_4_py2cpp(NumpyToListWaitingForPy2CppManagement(optimum));
+   std::vector<double> vect;
+   {
+-    py2cpp::PyPtr obj(optimum_4_py2cpp);
++    py2cpp::PyPtr obj(optimum_4_py2cpp.retn());
+     py2cpp::fromPyPtr(obj,vect);
+   }
+   CPPUNIT_ASSERT_EQUAL(1,(int)vect.size());

@@ -1,0 +1,32 @@
+C++ interface of ADAO: two errors on references to Python objects.
+
+- The move assignment of PyObjectRAII returns nothing (undefined behavior):
+  built with optimization, GCC runs into the code after the function and the
+  first use crashes.
+- PyDict_GetItemString gives a borrowed reference: the ADAO case was
+  released once too many (freed memory used later, random crashes).
+
+Not specific to Windows.
+
+--- a/PyObjectRAII.hxx
++++ b/PyObjectRAII.hxx
+@@ -30,7 +30,7 @@
+   PyObjectRAII():_obj(nullptr) { }
+   PyObjectRAII(PyObjectRAII&& other):_obj(other._obj) { other._obj=nullptr; }
+   PyObjectRAII(const PyObjectRAII& other):_obj(other._obj) { incRef(); }
+-  PyObjectRAII& operator=(PyObjectRAII&& other) { unRef(); _obj=other._obj; other._obj=nullptr; }
++  PyObjectRAII& operator=(PyObjectRAII&& other) { if(this==&other) return *this; unRef(); _obj=other._obj; other._obj=nullptr; return *this; }
+   PyObjectRAII& operator=(const PyObjectRAII& other) { if(_obj==other._obj) return *this; unRef(); _obj=other._obj; incRef(); return *this; }
+   ~PyObjectRAII() { unRef(); }
+   PyObject *retn() { incRef(); return _obj; }
+--- a/AdaoExchangeLayer.cxx
++++ b/AdaoExchangeLayer.cxx
+@@ -353,7 +353,7 @@
+     std::string sciptPyOfModelMaker(model->pyStr());
+     PyObjectRAII res(PyObjectRAII::FromNew(PyRun_String(sciptPyOfModelMaker.c_str(),Py_file_input,this->_internal->_context,this->_internal->_context)));
+     PyErr_Print();
+-    _internal->_adao_case = PyObjectRAII::FromNew(PyDict_GetItemString(this->_internal->_context,"case"));
++    _internal->_adao_case = PyObjectRAII::FromBorrowed(PyDict_GetItemString(this->_internal->_context,"case"));
+   }
+   if(_internal->_adao_case.isNull())
+     throw AdaoExchangeLayerException("Fail to generate ADAO case object !");
