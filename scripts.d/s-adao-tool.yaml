@@ -16,13 +16,13 @@ depends:
   common:
     - s-salome-configuration
   default:
-    - os@-python3-sphinx-rtd-theme
     - s-python3-matplotlib
     - s-python3-nlopt
     - s-python3-scipy
 
 build-depends:
   - s-cmake
+  - if not enabled(no-doc): os@-python3-sphinx-rtd-theme
   - if not enabled(no-doc): os@-sphinx-common
   - if not enabled(no-doc): s-python3-sphinx-intl
 
