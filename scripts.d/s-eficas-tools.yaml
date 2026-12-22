@@ -6,6 +6,10 @@ vcs:
   protocol: git
   url: https://github.com/SalomePlatform/eficas_tools
 
+patches:
+  - if ref =~ ^master: eficas-tools-no-imp.patch
+  - if ref =~ ^V9_16: eficas-tools-no-imp.patch
+
 depends:
   common:
     - s-salome-configuration

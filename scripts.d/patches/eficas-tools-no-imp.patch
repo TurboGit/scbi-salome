@@ -1,0 +1,22 @@
+Python 3.12 has no imp module any more: create the module with types
+(already imported). Without this EFICAS does not start.
+
+--- a/Efi2Xsd/AccasXsd.py
++++ b/Efi2Xsd/AccasXsd.py
+@@ -23,7 +23,6 @@
+ import sys, os
+ import types
+ import Accas
+-import imp
+ from copy import deepcopy, copy
+ import traceback
+ 
+@@ -2375,7 +2374,7 @@
+             except:
+                 pass
+ 
+-        newModule = imp.new_module("__main__")
++        newModule = types.ModuleType("__main__")
+         exec(texte, newModule.__dict__)
+         allClassToDump = []
+         for i in dir(importCataSource):
