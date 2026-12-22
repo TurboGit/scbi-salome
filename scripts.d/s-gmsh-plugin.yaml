@@ -44,8 +44,8 @@ env:
   - add-to-var SalomeAppConfig $PREFIX/share/salome/resources/gmshplugin
 
 config-options:
-  - if enabled(no-doc) -DADAO_BUILD_DOC=OFF
-  - if enabled(cmake-debug) -DSALOME_CMAKE_DEBUG=ON
+  - if enabled(no-doc): -DSALOME_BUILD_DOC=OFF
+  - if enabled(cmake-debug): -DSALOME_CMAKE_DEBUG=ON
   - -DCMAKE_INSTALL_PREFIX=$PREFIX
   - -DCMAKE_BUILD_TYPE=$(get-build-type CMAKE Release)
 

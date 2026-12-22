@@ -36,8 +36,8 @@ build-env:
 
 config-options:
   - PyPATH = $(command-path python$PYTHON_VERSION)
-  - if enabled(no-doc) -DADAO_BUILD_DOC=OFF
-  - if enabled(cmake-debug) -DSALOME_CMAKE_DEBUG=ON
+  - if enabled(no-doc): -DADAO_BUILD_DOC=OFF
+  - if enabled(cmake-debug): -DSALOME_CMAKE_DEBUG=ON
   - -DCMAKE_INSTALL_PREFIX=$PREFIX
   - -DPYTHON_EXECUTABLE=$PyPATH
   - -DCMAKE_BUILD_TYPE=$(get-build-type CMAKE Release)

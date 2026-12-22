@@ -40,7 +40,7 @@ env:
   - add-to-var SalomeAppConfig $PREFIX/share/salome/resources/hexablock
 
 config-options:
-  - if enabled(cmake-debug) -DSALOME_CMAKE_DEBUG=ON
+  - if enabled(cmake-debug): -DSALOME_CMAKE_DEBUG=ON
   - -DCMAKE_INSTALL_PREFIX=$PREFIX
   - -DCMAKE_BUILD_TYPE=$(get-build-type CMAKE Release)
   - -DSALOME_BUILD_TESTS=OFF
