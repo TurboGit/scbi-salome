@@ -1,0 +1,53 @@
+GUI: the messages of VTK and ParaView are not printf formats.
+
+PVViewer_OutputWindow gave the text of a message to qCritical(), qWarning()...
+as their format: a crash when it holds a "%s". Once ParaView is loaded, the
+standard error of Python goes there too: the warnings about the sources of
+ADAO and EFICAS (they quote lines with "%s") crash SALOME. Not specific to
+Windows.
+
+--- a/src/PVViewer/PVViewer_OutputWindow.cxx
++++ b/src/PVViewer/PVViewer_OutputWindow.cxx
+@@ -63,18 +63,18 @@
+   switch (type)
+   {
+   case MESSAGE_TYPE_ERROR:
+-    qCritical(text);
++    qCritical("%s", text);
+     break;
+   case MESSAGE_TYPE_WARNING:
+   case MESSAGE_TYPE_GENERIC_WARNING:
+-    qWarning(text);
++    qWarning("%s", text);
+     break;
+   case MESSAGE_TYPE_DEBUG:
+-    qDebug(text);
++    qDebug("%s", text);
+     break;
+   case MESSAGE_TYPE_TEXT:
+   default:
+-    qInfo(text);
++    qInfo("%s", text);
+     break;
+   }
+ }
+--- a/src/PVViewer/PVViewer_ViewManager.cxx
++++ b/src/PVViewer/PVViewer_ViewManager.cxx
+@@ -86,7 +86,7 @@
+     std::stringstream msg2;
+     msg2 << "Internal error while connecting to the pvserver.";
+     msg2 << "ParaView doesn't see a connection, but PARAVIS engine tells us there is already one!" << std::endl;
+-    qWarning(msg2.str().c_str());  // will go to the ParaView console (see ParavisMessageOutput below)
++    qWarning("%s", msg2.str().c_str());  // will go to the ParaView console (see ParavisMessageOutput below)
+     SUIT_MessageBox::warning( desktop,
+ 			      QString("Error connecting to PVServer"), QString(msg2.str().c_str()));
+     return false;
+@@ -115,7 +115,7 @@
+     std::stringstream msg2;
+     msg2 << "Error while connecting to the requested pvserver '" << serverUrl;
+     msg2 << "'. Might use default built-in connection instead!" << std::endl;
+-    qWarning(msg2.str().c_str());  // will go to the ParaView console (see ParavisMessageOutput below)
++    qWarning("%s", msg2.str().c_str());  // will go to the ParaView console (see ParavisMessageOutput below)
+     SUIT_MessageBox::warning( desktop,
+ 			      QString("Error connecting to PVServer"), QString(msg2.str().c_str()));
+     return false;

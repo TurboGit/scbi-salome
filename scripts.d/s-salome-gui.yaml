@@ -10,6 +10,9 @@ vcs:
   protocol: git
   url: https://github.com/SalomePlatform/gui
 
+patches:
+  - gui-output-window-format.patch
+
 depends:
   common:
     - s-salome-configuration
