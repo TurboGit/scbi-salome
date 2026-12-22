@@ -18,8 +18,9 @@ archive-sha256:
 
 patches:
   - if ref =~ 4.10:
-      - if ${OCCTV//_/} =~ 780: gmsh-4.10.3-occt780.patch
-      - if ${OCCTV//_/} =~ 790: gmsh-4.10.3-occt780.patch
+      - OCCTV = replace $(get-version s-occt) _. ""
+      - if $OCCTV =~ 780: gmsh-4.10.3-occt780.patch
+      - if $OCCTV =~ 790: gmsh-4.10.3-occt780.patch
 
 depends:
   - s-occt
