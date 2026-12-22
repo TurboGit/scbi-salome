@@ -1,0 +1,45 @@
+ADAO: the YACS schema creator with Python 3.13 and later: exec() in a
+function does not change what locals() returns any more (PEP 667), the
+configuration was not found ("Cannot find study_config").
+
+--- a/src/daSalome/daYacsSchemaCreator/run.py
++++ b/src/daSalome/daYacsSchemaCreator/run.py
+@@ -32,12 +32,15 @@
+ 
+ def create_schema(config_file, config_content, yacs_schema_filename):
+ 
++    #  the variables set by exec: not in locals() since Python 3.13 (PEP 667)
++    config_variables = {}
++
+     if config_file is not None and config_content is None:
+       # Import config_file
+       try:
+         (fd, filename) = tempfile.mkstemp()
+         with open(config_file, 'r') as fid:
+-            exec(compile(fid.read(), filename, 'exec'))
++            exec(compile(fid.read(), filename, 'exec'), config_variables)
+       except Exception as e:
+         if isinstance(e, SyntaxError): msg = "at %s: %s"%(e.offset, e.text)
+         else: msg = ""
+@@ -46,7 +49,7 @@
+       # Import config_content
+       try:
+         (fd, filename) = tempfile.mkstemp()
+-        exec(compile(config_content, filename, 'exec'))
++        exec(compile(config_content, filename, 'exec'), config_variables)
+       except Exception as e:
+         if isinstance(e, SyntaxError): msg = "at %s: %s"%(e.offset, e.text)
+         else: msg = ""
+@@ -54,10 +57,10 @@
+     else:
+         raise ValueError("Error in schema creation, file or content has to be given")
+ 
+-    if "study_config" not in locals():
++    if "study_config" not in config_variables:
+         raise ValueError("\n\n Cannot find study_config in %s\n"%str(config_file))
+     else:
+-        globals()['study_config'] = locals()['study_config']
++        study_config = config_variables['study_config']
+ 
+     check_study(study_config)
+     proc = create_yacs_proc(study_config)

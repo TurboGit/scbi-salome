@@ -1,0 +1,15 @@
+ADAO: a scalar covariance given as an array of one element (what the YACS
+schemas do) with NumPy 2.5 and later: float() takes arrays of dimension 0
+only.
+
+--- a/src/daComposant/daCore/BasicObjects.py
++++ b/src/daComposant/daCore/BasicObjects.py
+@@ -2997,7 +2997,7 @@
+                     % numpy.array(__Scalar).size
+                 )
+             self.__is_scalar = True
+-            self.__C = numpy.abs(float(__Scalar))
++            self.__C = numpy.abs(PlatformInfo.vfloat(numpy.asarray(__Scalar, dtype=float)))
+             self.shape = (0, 0)
+             self.size = 0
+         elif __Vector is not None:

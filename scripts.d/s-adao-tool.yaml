@@ -12,6 +12,11 @@ vcs:
   protocol: git
   url: https://github.com/SalomePlatform/adao
 
+patches:
+  - adao-python-3.13-exec.patch
+  - adao-numpy-2.5-scalar.patch
+  - adao-pickle-with-eficas.patch
+
 depends:
   common:
     - s-salome-configuration

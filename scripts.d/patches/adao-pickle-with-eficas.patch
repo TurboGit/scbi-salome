@@ -1,0 +1,64 @@
+ADAO: an assimilation run by YACS in the GUI of SALOME, once the editor of
+ADAO is loaded: EFICAS replaces numpy.array (Accas/extensions/param2.py), the
+results refer to the original one and are not saved ("Can't pickle
+<built-in function array>: it's not the same object as numpy.array").
+
+--- a/src/daComposant/daCore/Persistence.py
++++ b/src/daComposant/daCore/Persistence.py
+@@ -46,6 +46,15 @@
+ 
+ 
+ # ==============================================================================
++def ArrayType(*args, **kwargs):
++    """
++    Type de base "numpy.array", sauvegardable (pickle) par son nom même quand
++    numpy.array est remplacé, ce que fait EFICAS dans le GUI de SALOME.
++    """
++    return numpy.array(*args, **kwargs)
++
++
++# ==============================================================================
+ class Persistence(object):
+     """
+     Classe générale de persistance définissant les accesseurs nécessaires.
+@@ -156,6 +165,7 @@
+                 numpy.matrix,
+                 numpy.ndarray,
+                 numpy.array,
++                ArrayType,
+                 numpy.ravel,
+             ]:
+                 return self.__values[__index].shape
+@@ -1059,7 +1069,7 @@
+ 
+     __slots__ = ()
+ 
+-    def __init__(self, name="", unit="", basetype=numpy.array):
++    def __init__(self, name="", unit="", basetype=ArrayType):
+         Persistence.__init__(self, name, unit, basetype)
+ 
+ 
+@@ -1129,19 +1139,19 @@
+         if defaults:
+             self.__StoredObjects["Informations"] = OneNoType("Informations")
+             self.__StoredObjects["Background"] = OneVector(
+-                "Background", basetype=numpy.array
++                "Background", basetype=ArrayType
+             )
+             self.__StoredObjects["BackgroundError"] = OneMatrix("BackgroundError")
+             self.__StoredObjects["Observation"] = OneVector(
+-                "Observation", basetype=numpy.array
++                "Observation", basetype=ArrayType
+             )
+             self.__StoredObjects["ObservationError"] = OneMatrix("ObservationError")
+             self.__StoredObjects["Analysis"] = OneVector(
+-                "Analysis", basetype=numpy.array
++                "Analysis", basetype=ArrayType
+             )
+             self.__StoredObjects["AnalysisError"] = OneMatrix("AnalysisError")
+             self.__StoredObjects["Innovation"] = OneVector(
+-                "Innovation", basetype=numpy.array
++                "Innovation", basetype=ArrayType
+             )
+             self.__StoredObjects["KalmanGainK"] = OneMatrix("KalmanGainK")
+             self.__StoredObjects["OperatorH"] = OneMatrix("OperatorH")
