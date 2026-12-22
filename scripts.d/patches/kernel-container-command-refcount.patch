@@ -1,0 +1,17 @@
+The tuple of the parameters of the command starting a container was released
+twice: PyTuple_SetItem() gives it to args, released just before. The memory
+of Python is damaged at each start of a container, with a crash later, often
+at the end of the driver of YACS (every platform).
+
+--- a/src/Container/SALOME_ContainerManager.cxx
++++ b/src/Container/SALOME_ContainerManager.cxx
+@@ -1087,8 +1087,7 @@
+         Py_XDECREF(res);
+       }
+ 
+-      Py_XDECREF(args);
+-      Py_XDECREF(tuple);
++      Py_XDECREF(args); // and tuple, owned by args
+       Py_XDECREF(meth);
+       Py_XDECREF(mod);
+     }

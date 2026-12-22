@@ -15,6 +15,8 @@ vcs:
   url: https://github.com/SalomePlatform/kernel
 
 patches:
+  common:
+    - kernel-container-command-refcount.patch
   mingw:
     - kernel.msys2.patch
 
