@@ -1,0 +1,16 @@
+diff -Naur TTK/CMake/config.cmake TTK_dev/CMake/config.cmake
+--- TTK/CMake/config.cmake
++++ TTK_dev/CMake/config.cmake
+@@ -215,7 +215,11 @@
+ endif()
+ 
+ find_package(Eigen3 3.3 QUIET NO_MODULE)
+-if(EIGEN3_FOUND)
++if(NOT Eigen3_FOUND)
++  # Eigen 5 refuses a request of the version 3, and does not set EIGEN3_FOUND
++  find_package(Eigen3 5 QUIET NO_MODULE)
++endif()
++if(Eigen3_FOUND)
+   option(TTK_ENABLE_EIGEN "Enable Eigen3 support" ON)
+   message(STATUS "Found Eigen ${Eigen3_VERSION} (${EIGEN3_INCLUDE_DIR})")
+ 
