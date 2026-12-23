@@ -13,6 +13,9 @@ archive:
   url: ftp://anonymous@ftp.cea.fr/pub/salome/prerequisites
   file: catalyst-$VERSION.tar.gz
 
+patches:
+  - catalyst-cstdint.patch
+
 env:
   - add-to-var CMAKE_PREFIX_PATH $(last-modified-directory $PREFIX/lib/cmake/catalyst*)
   - add-to-var LD_LIBRARY_PATH $PREFIX/lib

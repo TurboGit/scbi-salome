@@ -1,0 +1,11 @@
+diff -Naur a/src/tools/replay/catalyst_replay.cpp b/src/tools/replay/catalyst_replay.cpp
+--- a/src/tools/replay/catalyst_replay.cpp
++++ b/src/tools/replay/catalyst_replay.cpp
+@@ -17,6 +17,7 @@
+ #include <sstream>
+ #include <string>
+ 
++#include <cstdint>
+ #include <cstdlib>
+ 
+ void replace_mpi_comm(conduit_cpp::Node& params, std::uint64_t communicator, int depth = 0)
