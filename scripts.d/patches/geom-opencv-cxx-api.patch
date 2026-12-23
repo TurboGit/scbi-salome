@@ -1,0 +1,409 @@
+Shape recognition with the C++ interface of OpenCV: the C one (IplImage,
+cvLoadImage...) is not in OpenCV 4 and 5 any more. GEOM was built with it and
+OpenCV 4.14 (MinGW); with 5.1 the detector and its dialog were compiled, with
+3.2 the detector only. The cropped picture is written in the temporary
+directory of the system (/tmp does not exist on Windows).
+
+--- a/src/EntityGUI/EntityGUI_FeatureDetectorDlg.cxx
++++ b/src/EntityGUI/EntityGUI_FeatureDetectorDlg.cxx
+@@ -618,9 +618,9 @@
+     aCornersParameters->qualityLevel = (dynamic_cast<QDoubleSpinBox*>(myWidgets[QUALITY_LEVEL]))->value();
+     aCornersParameters->minDistance  = (dynamic_cast<QDoubleSpinBox*>(myWidgets[MIN_DISTANCE]))->value();
+     switch ( (dynamic_cast<QComboBox*>(myWidgets[TYPE_CRITERIA]))->currentIndex() ) {
+-    case 0: aCornersParameters->typeCriteria = CV_TERMCRIT_ITER; break;
+-    case 1: aCornersParameters->typeCriteria = CV_TERMCRIT_EPS; break;
+-    case 2: aCornersParameters->typeCriteria = CV_TERMCRIT_ITER | CV_TERMCRIT_EPS; break;
++    case 0: aCornersParameters->typeCriteria = cv::TermCriteria::COUNT; break;
++    case 1: aCornersParameters->typeCriteria = cv::TermCriteria::EPS; break;
++    case 2: aCornersParameters->typeCriteria = cv::TermCriteria::COUNT | cv::TermCriteria::EPS; break;
+     default: break;
+     }
+     aCornersParameters->maxIter = (dynamic_cast<QSpinBox*>(myWidgets[MAX_ITER]))->value();
+@@ -644,8 +644,8 @@
+       aColorFilterParameters->histSize[0] = (dynamic_cast<QSpinBox*>(myWidgets[HBINS]))->value();
+       aColorFilterParameters->histSize[1] = (dynamic_cast<QSpinBox*>(myWidgets[SBINS]))->value();
+       switch ( (dynamic_cast<QComboBox*>(myWidgets[HIST_TYPE]))->currentIndex() ) {
+-      case 0: aColorFilterParameters->histType = CV_HIST_ARRAY;  break;
+-      case 1: aColorFilterParameters->histType = CV_HIST_SPARSE; break;
++      case 0: aColorFilterParameters->histType = SHAPEREC_HIST_ARRAY;  break;
++      case 1: aColorFilterParameters->histType = SHAPEREC_HIST_SPARSE; break;
+       }
+       aColorFilterParameters->threshold    = (dynamic_cast<QDoubleSpinBox*>(myWidgets[THRESHOLD_VALUE]))->value();
+       aColorFilterParameters->maxThreshold = (dynamic_cast<QDoubleSpinBox*>(myWidgets[MAX_THRESHOLD]))->value();
+@@ -655,10 +655,10 @@
+  
+   aParameters->kernelSize = ( (dynamic_cast<QComboBox*>(myWidgets[KERNEL_SIZE]))->currentText() ).toInt();
+   switch ( (dynamic_cast<QComboBox*>(myWidgets[FIND_CONTOURS_METHOD]))->currentIndex() ) {
+-  case 0: aParameters->findContoursMethod = CV_CHAIN_APPROX_NONE;      break;
+-  case 1: aParameters->findContoursMethod = CV_CHAIN_APPROX_SIMPLE;    break;
+-  case 2: aParameters->findContoursMethod = CV_CHAIN_APPROX_TC89_L1;   break;
+-  case 3: aParameters->findContoursMethod = CV_CHAIN_APPROX_TC89_KCOS; break;
++  case 0: aParameters->findContoursMethod = cv::CHAIN_APPROX_NONE;      break;
++  case 1: aParameters->findContoursMethod = cv::CHAIN_APPROX_SIMPLE;    break;
++  case 2: aParameters->findContoursMethod = cv::CHAIN_APPROX_TC89_L1;   break;
++  case 3: aParameters->findContoursMethod = cv::CHAIN_APPROX_TC89_KCOS; break;
+   }
+ 
+   return aParameters;
+@@ -762,7 +762,7 @@
+ 	subPictureTop     = pictureTop;
+       }
+       myDetector->ComputeCorners( useROI, parameters );
+-      CvPoint2D32f* corners     = myDetector->GetCorners();
++      std::vector<cv::Point2f> corners = myDetector->GetCorners();
+       int cornerCount           = myDetector->GetCornerCount();
+       int i;
+     
+--- a/src/ShapeRecognition/ShapeRec_FeatureDetector.cxx
++++ b/src/ShapeRecognition/ShapeRec_FeatureDetector.cxx
+@@ -24,24 +24,15 @@
+ // Author : Renaud NEDELEC, Open CASCADE S.A.S.
+ 
+ #include "ShapeRec_FeatureDetector.hxx"
+-#include <stdio.h>
++#include <QDir>
+ #include "utilities.h"
+ 
+-// TODO : All the following methods but ComputeContours use the C API of OpenCV while ComputContours
+-// uses the C++ API of the library.
+-// This should be homogenized and preferably by using the C++ API (which is more recent for all the methods
+-
+-// The code has to be "cleaned up" too
+-
+ /*!
+   Constructor
+   \param theFilename - image to process
+ */
+-ShapeRec_FeatureDetector::ShapeRec_FeatureDetector(): 
+-  corners()
++ShapeRec_FeatureDetector::ShapeRec_FeatureDetector()
+ {
+-  cornerCount = 2000;
+-  rect=cvRect(0,0,0,0);
+   imagePath = ""; //theFilename;
+   // Store the dimensions of the picture
+   imgHeight = 0;
+@@ -57,10 +48,9 @@
+   imagePath = thePath; 
+   if (imagePath != "")
+   {
+-    IplImage* src = cvLoadImage(imagePath.c_str(),CV_LOAD_IMAGE_COLOR);
+-    imgHeight = src->height;
+-    imgWidth = src->width;
+-    cvReleaseImage(&src);
++    cv::Mat src = cv::imread( imagePath, cv::IMREAD_COLOR );
++    imgHeight = src.rows;
++    imgWidth = src.cols;
+   }
+ }
+ 
+@@ -72,36 +62,27 @@
+   ShapeRec_CornersParameters* aCornersParameters = dynamic_cast<ShapeRec_CornersParameters*>( parameters );
+   if ( !aCornersParameters ) aCornersParameters = new  ShapeRec_CornersParameters();
+ 
+-  // Images to be used for detection
+-  IplImage *eig_img, *temp_img, *src_img_gray;
+-  
+   // Load image
+-  src_img_gray = cvLoadImage (imagePath.c_str(), CV_LOAD_IMAGE_GRAYSCALE);
+-  
+-  if ( useROI )
+-  {
+-    // If a ROI as been set use it for detection
+-    cvSetImageROI( src_img_gray, rect );
+-  }
+-  
+-  eig_img = cvCreateImage (cvGetSize (src_img_gray), IPL_DEPTH_32F, 1);
+-  temp_img = cvCreateImage (cvGetSize (src_img_gray), IPL_DEPTH_32F, 1);
+-  corners = (CvPoint2D32f *) cvAlloc (cornerCount * sizeof (CvPoint2D32f));
+-  
++  cv::Mat src_img_gray = cv::imread( imagePath, cv::IMREAD_GRAYSCALE );
++  corners.clear();
++  if ( src_img_gray.empty() )
++    return;
++
+   // image height and width
+-  imgHeight = src_img_gray->height;
+-  imgWidth  = src_img_gray->width;
++  imgHeight = src_img_gray.rows;
++  imgWidth  = src_img_gray.cols;
+ 
+-  // Corner detection using cvCornerMinEigenVal 
+-  // (one of the methods available inOpenCV, there is also a cvConerHarris method that can be used by setting a flag in cvGoodFeaturesToTrack)
+-  cvGoodFeaturesToTrack (src_img_gray, eig_img, temp_img, corners, &cornerCount, aCornersParameters->qualityLevel, aCornersParameters->minDistance);
+-  cvFindCornerSubPix (src_img_gray, corners, cornerCount, cvSize (aCornersParameters->kernelSize, aCornersParameters->kernelSize), cvSize (-1, -1),
+-		      cvTermCriteria (aCornersParameters->typeCriteria, aCornersParameters->maxIter, aCornersParameters->epsilon));
+-
+-  cvReleaseImage (&eig_img);
+-  cvReleaseImage (&temp_img);
+-  cvReleaseImage (&src_img_gray);
++  // If a ROI as been set use it for detection
++  if ( useROI )
++    src_img_gray = src_img_gray( rect & cv::Rect( 0, 0, imgWidth, imgHeight ) ).clone();
+ 
++  // Corner detection using the minimal eigenvalues (the Harris detector is
++  // another method available in goodFeaturesToTrack)
++  const int maxCorners = 2000;
++  cv::goodFeaturesToTrack( src_img_gray, corners, maxCorners, aCornersParameters->qualityLevel, aCornersParameters->minDistance );
++  if ( !corners.empty() )
++    cv::cornerSubPix( src_img_gray, corners, cv::Size( aCornersParameters->kernelSize, aCornersParameters->kernelSize ), cv::Size( -1, -1 ),
++                      cv::TermCriteria( aCornersParameters->typeCriteria, aCornersParameters->maxIter, aCornersParameters->epsilon ) );
+ }
+ 
+ /*!
+@@ -122,7 +103,7 @@
+   {   
+     // Convert the image to grayscale
+     if (src.channels() == 3)
+-      cv::cvtColor( src, src_gray, CV_BGR2GRAY );
++      cv::cvtColor( src, src_gray, cv::COLOR_BGR2GRAY );
+     else if (src.channels() == 1)
+       src_gray = src;
+ 
+@@ -137,69 +118,26 @@
+   }
+   else //COLORFILTER
+   {
+-    // Load the input image where we want to detect contours
+-    IplImage* input_image = cvLoadImage(imagePath.c_str(),CV_LOAD_IMAGE_COLOR);
+-
+     ShapeRec_ColorFilterParameters* aColorFilterParameters = dynamic_cast<ShapeRec_ColorFilterParameters*>( parameters );
+     if ( !aColorFilterParameters ) aColorFilterParameters = new ShapeRec_ColorFilterParameters();
+ 
+     // Reduce noise
+-    cvSmooth( input_image, input_image, CV_GAUSSIAN, aColorFilterParameters->smoothSize, aColorFilterParameters->smoothSize );
+-  
+-    // Crop the image to the selected part only (sample_image)
+-    cvSetImageROI(input_image, rect);
+-    IplImage* sample_image = cvCreateImage(cvGetSize(input_image),
+-                                           input_image->depth,
+-                                           input_image->nChannels);
+-    cvCopy(input_image, sample_image, NULL);
+-    cvResetImageROI(input_image);
+-  
+-    IplImage* sample_hsv = cvCreateImage( cvGetSize(sample_image),8,3 );
+-    IplImage* sample_h_plane  = cvCreateImage( cvGetSize(sample_image), 8, 1 );
+-    IplImage* sample_s_plane = cvCreateImage( cvGetSize(sample_image), 8, 1 );
+-    CvHistogram* sample_hist;
++    cv::Mat input_image, input_hsv;
++    cv::GaussianBlur( src, input_image, cv::Size( aColorFilterParameters->smoothSize, aColorFilterParameters->smoothSize ), 0 );
++    cv::cvtColor( input_image, input_hsv, cv::COLOR_BGR2HSV );
++
++    // The selected part only
++    cv::Mat sample_hsv = input_hsv( rect & cv::Rect( 0, 0, src.cols, src.rows ) );
+ 
+-    cvCvtColor(sample_image, sample_hsv, CV_BGR2HSV);
+-  
+-    cvSplit(sample_hsv, sample_h_plane, sample_s_plane, 0, 0);
+-    IplImage* sample_planes[] = { sample_h_plane, sample_s_plane };
+-  
+     // Create the hue / saturation histogram of the SAMPLE image.
+     // This histogramm will be representative of what is the zone
+     // we want to find the frontier of. Indeed, the sample image is meant to 
+     // be representative of this zone
++    const int channels[] = { 0, 1 };
+     float hranges[] = { 0, 180 };
+     float sranges[] = { 0, 256 };
+-    float* ranges[] = { hranges, sranges };
+-    sample_hist = cvCreateHist( 2, aColorFilterParameters->histSize, aColorFilterParameters->histType, ranges );
+-  
+-    //calculate hue /saturation histogram
+-    cvCalcHist(sample_planes, sample_hist, 0 ,0);
++    const float* ranges[] = { hranges, sranges };
+ 
+-//   // TEST print of the histogram for debugging
+-//   IplImage* hist_image = cvCreateImage(cvSize(320,300),8,3);
+-//   
+-//   //draw hist on hist_test image.
+-//   cvZero(hist_image);
+-//   float max_value = 0;
+-//   cvGetMinMaxHistValue(hist, 0 , &max_value, 0, 0);
+-//   int bin_w = hist_image->width/size_hist;
+-//   for(int i = 0; i < size_hist; i++ )
+-//   {
+-//     //prevent overflow
+-//     int val = cvRound( cvGetReal1D(hist->bins,i)*hist_image->
+-//     height/max_value);
+-//     CvScalar color = CV_RGB(200,0,0);
+-//     //hsv2rgb(i*180.f/size_hist);
+-//     cvRectangle( hist_image, cvPoint(i*bin_w,hist_image->height),
+-//     cvPoint((i+1)*bin_w,hist_image->height - val),
+-//     color, -1, 8, 0 );
+-//   }
+-//  
+-//    
+-//   cvNamedWindow("hist", 1); cvShowImage("hist",hist_image);
+-  
+-  
+     // Calculate the back projection of hue and saturation planes of the INPUT image
+     // by mean of the histogram of the SAMPLE image.
+     //
+@@ -207,37 +145,22 @@
+     // will have high values in the grey image result. It means that a pixel of the INPUT image 
+     // which is more probably in the zone represented by the SAMPLE image, will be whiter 
+     // in the back projection.
+-    IplImage* backproject = cvCreateImage(cvGetSize(input_image), 8, 1);
+-    IplImage* binary_backproject = cvCreateImage(cvGetSize(input_image), 8, 1);
+-    IplImage* input_hsv = cvCreateImage(cvGetSize(input_image),8,3);
+-    IplImage* input_hplane = cvCreateImage(cvGetSize(input_image),8,1);
+-    IplImage* input_splane = cvCreateImage(cvGetSize(input_image),8,1);
+-  
+-    // Get hue and saturation planes of the INPUT image
+-    cvCvtColor(input_image, input_hsv, CV_BGR2HSV);
+-    cvSplit(input_hsv, input_hplane, input_splane, 0, 0);
+-    IplImage* input_planes[] = { input_hplane, input_splane };
+-    
+-    // Compute the back projection
+-    cvCalcBackProject(input_planes, backproject, sample_hist);
+-  
++    cv::Mat backproject;
++    if ( aColorFilterParameters->histType == SHAPEREC_HIST_SPARSE )
++    {
++      cv::SparseMat sample_hist;
++      cv::calcHist( &sample_hsv, 1, channels, cv::Mat(), sample_hist, 2, aColorFilterParameters->histSize, ranges );
++      cv::calcBackProject( &input_hsv, 1, channels, sample_hist, backproject, ranges );
++    }
++    else
++    {
++      cv::Mat sample_hist;
++      cv::calcHist( &sample_hsv, 1, channels, cv::Mat(), sample_hist, 2, aColorFilterParameters->histSize, ranges );
++      cv::calcBackProject( &input_hsv, 1, channels, sample_hist, backproject, ranges );
++    }
++
+     // Threshold in order to obtain a binary image
+-    cvThreshold(backproject, binary_backproject, aColorFilterParameters->threshold, aColorFilterParameters->maxThreshold, CV_THRESH_BINARY);
+-    cvReleaseImage(&sample_image);
+-    cvReleaseImage(&sample_hsv);
+-    cvReleaseImage(&sample_h_plane);
+-    cvReleaseImage(&sample_s_plane);
+-    cvReleaseImage(&input_image);
+-    cvReleaseImage(&input_hsv);
+-    cvReleaseImage(&input_hplane);
+-    cvReleaseImage(&input_splane);
+-    cvReleaseImage(&backproject);
+-
+-#if CV_MAJOR_VERSION == 3
+-    detected_edges = cv::cvarrToMat(binary_backproject);
+-#else
+-    detected_edges = cv::Mat(binary_backproject);
+-#endif
++    cv::threshold( backproject, detected_edges, aColorFilterParameters->threshold, aColorFilterParameters->maxThreshold, cv::THRESH_BINARY );
+   }
+   // else if ( detection_method == RIDGE_DETECTOR )  // Method adapted for engineering drawings (e.g. watershed functionality could be used here cf.OpenCV documentation and samples)
+   // {
+@@ -247,7 +170,7 @@
+ 
+   //  _detectAndRetrieveContours( detected_edges, parameters->findContoursMethod );
+   detected_edges = detected_edges > 1;
+-  findContours( detected_edges, contours, hierarchy, CV_RETR_CCOMP, parameters->findContoursMethod);
++  findContours( detected_edges, contours, hierarchy, cv::RETR_CCOMP, parameters->findContoursMethod);
+ 
+   return true;
+   
+@@ -276,32 +199,21 @@
+ void ShapeRec_FeatureDetector::SetROI( const QRect& theRect )
+ {
+   if (!theRect.isEmpty()){
+-    rect = cvRect(theRect.x(),theRect.y(),theRect.width(),theRect.height());
++    rect = cv::Rect(theRect.x(),theRect.y(),theRect.width(),theRect.height());
+   }
+ }
+ 
+ /*!
+   Crops the image located at imagePath to the region of interest given by the user via SetROI
+-  and stores the result in /tmp
++  and stores the result in the temporary directory
+   \param theRect - Region Of Interest of the image located at imagePath 
+ */
+ std::string ShapeRec_FeatureDetector::CroppImage()
+ {
+-  IplImage* src = cvLoadImage(imagePath.c_str(),CV_LOAD_IMAGE_COLOR);
+- 
+-  cvSetImageROI(src, rect);
+-  IplImage* cropped_image = cvCreateImage(cvGetSize(src),
+-                                          src->depth,
+-                                          src->nChannels);
+-  cvCopy(src, cropped_image, NULL);
+-  cvResetImageROI(src);
+-  
+-  cvSaveImage ("/tmp/cropped_image.bmp", cropped_image);
+-  
+-  cvReleaseImage(&src);
+-  cvReleaseImage(&cropped_image);
+-  
+-  return "/tmp/cropped_image.bmp";
++  cv::Mat src = cv::imread( imagePath, cv::IMREAD_COLOR );
++  std::string aPath = QDir::temp().filePath( "cropped_image.bmp" ).toStdString();
++  cv::imwrite( aPath, src( rect & cv::Rect( 0, 0, src.cols, src.rows ) ) );
++  return aPath;
+ }
+ 
+ /*!
+@@ -312,7 +224,7 @@
+ {
+   qualityLevel = 0.2;
+   minDistance = 1;
+-  typeCriteria = CV_TERMCRIT_ITER | CV_TERMCRIT_EPS;
++  typeCriteria = cv::TermCriteria::COUNT | cv::TermCriteria::EPS;
+   maxIter = 20;
+   epsilon = 0.03;
+ }
+@@ -327,7 +239,7 @@
+ ShapeRec_Parameters::ShapeRec_Parameters()
+ {
+   kernelSize = 3;
+-  findContoursMethod = CV_CHAIN_APPROX_NONE;
++  findContoursMethod = cv::CHAIN_APPROX_NONE;
+ }
+ ShapeRec_Parameters::~ShapeRec_Parameters()
+ {
+@@ -358,7 +270,7 @@
+   histSize = new int[2];    // array of the histogram dimension sizes
+   histSize[0] = 30;         // hbins
+   histSize[1] = 32;         // sbins
+-  histType = CV_HIST_ARRAY; // histogram representation format
++  histType = SHAPEREC_HIST_ARRAY; // histogram representation format
+   threshold = 128;          // threshold value
+   maxThreshold = 255;       // maximum value to use with the THRESH_BINARY thresholding types
+ }
+--- a/src/ShapeRecognition/ShapeRec_FeatureDetector.hxx
++++ b/src/ShapeRecognition/ShapeRec_FeatureDetector.hxx
+@@ -82,6 +82,8 @@
+   bool L2gradient;
+ };
+ 
++enum ShapeRec_HistType { SHAPEREC_HIST_ARRAY, SHAPEREC_HIST_SPARSE };
++
+ class GEOM_SHAPEREC_EXPORT ShapeRec_ColorFilterParameters : public ShapeRec_Parameters
+ {
+ public:
+@@ -106,11 +108,11 @@
+   
+   void                    SetPath( const std::string& );                 // Sets the image path
+   void                    SetROI( const QRect& );                        // Sets a Region Of Interest in the image
+-  CvPoint2D32f*           GetCorners()           { return corners;     };
++  std::vector<cv::Point2f> GetCorners()          { return corners;     };
+   CvContoursArray         GetContours()          { return contours;    };
+   std::vector<cv::Vec4i>  GetLines()             { return lines;       };
+   std::vector<cv::Vec4i>  GetContoursHierarchy() { return hierarchy;   };
+-  int                     GetCornerCount()       { return cornerCount; };
++  int                     GetCornerCount()       { return (int)corners.size(); };
+   int                     GetImgHeight()         { return imgHeight;   };
+   int                     GetImgWidth()          { return imgWidth;    };
+   
+@@ -123,13 +125,12 @@
+ private:
+   std::string             imagePath;
+   
+-  CvPoint2D32f*           corners;
+-  int                     cornerCount;
++  std::vector<cv::Point2f> corners;
+   
+   CvContoursArray         contours;
+   std::vector<cv::Vec4i>  hierarchy;
+   std::vector<cv::Vec4i>  lines;
+   int                     imgHeight;
+   int                     imgWidth; 
+-  CvRect                  rect;
++  cv::Rect                rect;
+ };
