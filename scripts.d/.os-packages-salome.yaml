@@ -52,6 +52,8 @@ packages:
     deb: python3-lark
   os@-python3-lxml:
     deb: python3-lxml
+  os@-python3-markupsafe:
+    deb: python3-markupsafe
   os@-python3-meshio:
     deb: python3-meshio
   os@-python3-msgpack:
