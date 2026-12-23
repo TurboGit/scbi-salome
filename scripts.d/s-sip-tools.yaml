@@ -49,21 +49,21 @@ build-env:
 out-of-tree: false
 
 config: |-
-  _S1 = output-words cat ../source-id
+  _S1 = $(build-info source-id)
   if $_S1 =~ 5.5.:
       :
   else:
       python3 ./configure.py -b ${PREFIX}/bin -d ${PREFIX}/lib/python${PYTHON_VERSION}/site-packages -e ${PREFIX}/include/python${PYTHON_VERSION} -v ${PREFIX}/sip
 
 pre-build: |-
-  _S1 = output-words cat ../source-id
+  _S1 = $(build-info source-id)
   if $_S1 =~ 5.5.:
       :
   else:
       edit-file 's/-fPIC/-fPIC -fpermissive/g' siplib/Makefile
 
 build: |-
-  _S1 = output-words cat ../source-id
+  _S1 = $(build-info source-id)
   if $_S1 =~ 5.5.:
       :
   else:
@@ -72,7 +72,7 @@ build: |-
 pre-install: make-dir $PREFIX/lib/python$PYTHON_VERSION/site-packages
 
 install: |-
-  _S1 = output-words cat ../source-id
+  _S1 = $(build-info source-id)
   if $_S1 =~ 5.5.:
       pip3 install --ignore-installed . --no-deps --prefix=$PREFIX
   else:

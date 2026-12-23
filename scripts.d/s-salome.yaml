@@ -10,9 +10,7 @@ functions:
       #  meta-modules, except aggregates)
       for M in $(all-modules):
           if depends-kind($M) == default and not is-aggregated($M) and (is-aggregate($M) or not is-meta($M)):
-              SREF = $SCBI_BDIR/$M/source-ref
-              if is-file($SREF):
-                  format-line "%-25s %-11s %-20s %-9s" $SREF >> artifacts/source-refs.txt
+              source-refs "%-25s %-11s %-20s %-9s" $M >> artifacts/source-refs.txt
   setup-env-salome:
     params:
       - PREFIX
