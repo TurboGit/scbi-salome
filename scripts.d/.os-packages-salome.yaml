@@ -37,7 +37,9 @@ packages:
   os@-python3-distutils-extra:
     deb: python3-distutils-extra
   os@-python3-future:
-    deb: python3-future
+    dpkg: python3-future
+    rpm: python3-future
+    mgw: mingw-w64-ucrt-x86_64-python-future
   os@-python3-gitdb:
     deb: python3-gitdb
   os@-python3-gitpython:
@@ -47,13 +49,17 @@ packages:
   os@-python3-importlib-metadata:
     deb: python3-importlib-metadata
   os@-python3-jinja2:
-    deb: python3-jinja2
+    dpkg: python3-jinja2
+    rpm: python3-jinja2
+    mgw: mingw-w64-ucrt-x86_64-python-jinja
   os@-python3-lark:
     deb: python3-lark
   os@-python3-lxml:
     deb: python3-lxml
   os@-python3-markupsafe:
-    deb: python3-markupsafe
+    dpkg: python3-markupsafe
+    rpm: python3-markupsafe
+    mgw: mingw-w64-ucrt-x86_64-python-markupsafe
   os@-python3-meshio:
     deb: python3-meshio
   os@-python3-msgpack:
@@ -79,13 +85,18 @@ packages:
   os@-python3-smmap:
     deb: python3-smmap
   os@-python3-statsmodels:
-    deb: python3-statsmodels
+    dpkg: python3-statsmodels
+    rpm: python3-statsmodels
+    mgw: mingw-w64-ucrt-x86_64-python-statsmodels
   os@-python3-toml:
     deb: python3-toml
   os@-python3-typing-extensions:
     deb: python3-typing-extensions
   os@-python3-wand:
     deb: python3-wand
+  os@-python3-xlwt:
+    #  Fedora only in the table of SCBI, also in EPEL
+    rpm: python3-xlwt
   os@-python3-yaml:
     deb: python3-yaml
   os@-python3-zipp:
