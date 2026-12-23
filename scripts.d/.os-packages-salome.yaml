@@ -46,6 +46,8 @@ packages:
     deb: python3-h5py
   os@-python3-importlib-metadata:
     deb: python3-importlib-metadata
+  os@-python3-jinja2:
+    deb: python3-jinja2
   os@-python3-lark:
     deb: python3-lark
   os@-python3-lxml:

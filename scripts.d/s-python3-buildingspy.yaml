@@ -4,7 +4,13 @@ inherit:
   - from: s-install-python-module
 
 depends:
+  - os@-python3-jinja2
   - s-python3-future
+  - s-python3-gitpython
+  - s-python3-matplotlib
+  - s-python3-numpy
+  - s-python3-pytidylib
+  - s-python3-scipy
 
 config-options:
   - buildingspy==$(get-version)
