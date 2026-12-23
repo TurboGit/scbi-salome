@@ -1,0 +1,12 @@
+plugin: s-python3-xlrd
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-xlrd:[v]
+
+config-options:
+  - xlrd==$(get-version)

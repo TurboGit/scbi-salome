@@ -3,5 +3,8 @@ plugin: s-python3-buildingspy
 inherit:
   - from: s-install-python-module
 
+depends:
+  - s-python3-future
+
 config-options:
   - buildingspy==$(get-version)

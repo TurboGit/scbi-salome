@@ -83,6 +83,8 @@ s-python3-importlib-metadata/auto:1.6
 s-python3-matplotlib/auto:3.3.4
 s-python3-statsmodels/auto:0.12.2
 s-python3-meshio:5.3.5
+s-python3-xlrd/auto:2.0.1
+s-python3-xlwt/auto:1.3.0
 s-python3-xlutils:2.0.0
 s-python3-numexpr:2.10
 s-python3-fmu:0.6.3
@@ -90,6 +92,7 @@ c-gmp/auto:6.1
 c-mpfr/auto:4.0
 
 s-python3-fmpy:0.3.22
+s-python3-future/auto:1.0.0
 s-python3-buildingspy:2.0.0
 s-python3-lark/auto:1.2.2
 s-python3-msgpack/auto:1.1.0

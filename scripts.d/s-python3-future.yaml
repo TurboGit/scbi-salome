@@ -1,0 +1,12 @@
+plugin: s-python3-future
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-future:[v]
+
+config-options:
+  - future==$(get-version)

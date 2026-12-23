@@ -1,0 +1,12 @@
+plugin: s-python3-xlwt
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-xlwt:[v]
+
+config-options:
+  - xlwt==$(get-version)

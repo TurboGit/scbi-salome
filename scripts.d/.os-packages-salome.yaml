@@ -36,6 +36,8 @@ packages:
     deb: python3-cftime
   os@-python3-distutils-extra:
     deb: python3-distutils-extra
+  os@-python3-future:
+    deb: python3-future
   os@-python3-gitdb:
     deb: python3-gitdb
   os@-python3-gitpython:
