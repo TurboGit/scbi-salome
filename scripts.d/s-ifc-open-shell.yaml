@@ -10,6 +10,7 @@ patches:
   - if ref =~ 0.7:
       - ifcopenshell-070.patch
       - ifcopenshell-070-edf.patch
+      - ifcopenshell-070-boost.patch
   - if ref =~ 127bcaf96:
       - ifcopenshell.patch
       - ifcopenshell-edf.patch

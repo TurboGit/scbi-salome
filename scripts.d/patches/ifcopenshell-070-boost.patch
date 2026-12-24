@@ -1,0 +1,9 @@
+boost::mt19937 used, but its header not included: brought by the UUID
+generators of older Boost versions only.
+
+--- a/src/ifcparse/IfcGlobalId.cpp
++++ b/src/ifcparse/IfcGlobalId.cpp
+@@ -26,2 +26,3 @@
+ 
++#include <boost/random/mersenne_twister.hpp>
+ #include <boost/uuid/uuid.hpp>
