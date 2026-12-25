@@ -25,6 +25,7 @@ depends:
   - s-openturns
   - s-fmil
   - s-pyfmi
+  - s-python3-dill
 
 build-depends:
   - os@-python3-setuptools
