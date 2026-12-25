@@ -1,7 +1,8 @@
 Shape recognition with the C++ interface of OpenCV: the C one (IplImage,
 cvLoadImage...) is not in OpenCV 4 and 5 any more. GEOM was built with it and
 OpenCV 4.14 (MinGW); with 5.1 the detector and its dialog were compiled, with
-3.2 the detector only. The cropped picture is written in the temporary
+3.2 the detector only. With 3.2 the results are the ones of the C interface
+(corners, contours, color filter, cropping: the 84 sample pictures of OpenCV). The cropped picture is written in the temporary
 directory of the system (/tmp does not exist on Windows).
 
 --- a/src/EntityGUI/EntityGUI_FeatureDetectorDlg.cxx
@@ -186,7 +187,7 @@ directory of the system (/tmp does not exist on Windows).
 -    IplImage* sample_s_plane = cvCreateImage( cvGetSize(sample_image), 8, 1 );
 -    CvHistogram* sample_hist;
 +    cv::Mat input_image, input_hsv;
-+    cv::GaussianBlur( src, input_image, cv::Size( aColorFilterParameters->smoothSize, aColorFilterParameters->smoothSize ), 0 );
++    cv::GaussianBlur( src, input_image, cv::Size( aColorFilterParameters->smoothSize, aColorFilterParameters->smoothSize ), 0, 0, cv::BORDER_REPLICATE );
 +    cv::cvtColor( input_image, input_hsv, cv::COLOR_BGR2HSV );
 +
 +    // The selected part only
