@@ -18,7 +18,7 @@ env:
   - add-to-var PATH $PREFIX/bin
   - add-to-var LD_LIBRARY_PATH $PREFIX/lib
 
-config: cmake -DCMAKE_INSTALL_PREFIX=$PREFIX -DCMAKE_PREFIX_PATH=$SCBI_BDIR/install ../src
+config: cmake -DCMAKE_INSTALL_PREFIX=$PREFIX -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_PREFIX_PATH=$SCBI_BDIR/install ../src
 
 build: make -j$SCBI_JOBS
 
