@@ -164,6 +164,9 @@ modules:
     - s-salome-configuration
     - s-salome-bootstrap
   default:
+    #  before s-salome-gui, which has it as a build dependency: not copied
+    #  into the application otherwise
+    - s-sip
     - s-salome-kernel
     - s-salome-gui
     - s-salome-plugins
@@ -221,7 +224,6 @@ modules:
     - s-qt
     - s-catalyst
     - s-pyqt
-    - s-sip
     - s-topiivol
     - s-component
     - s-cgal
