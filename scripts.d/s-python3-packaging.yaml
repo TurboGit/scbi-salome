@@ -1,0 +1,12 @@
+plugin: s-python3-packaging
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-packaging:[v]
+
+config-options:
+  - packaging==$(get-version)

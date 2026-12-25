@@ -13,6 +13,7 @@ with-variants:
 depends:
   - os@-nlopt
   - os@-nlopt-cxx
+  - s-python3-numpy
 
 config-options:
   - nlopt==$(get-version)

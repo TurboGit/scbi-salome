@@ -1,0 +1,17 @@
+plugin: s-python3-importlib-resources
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-importlib-resources:[v]
+
+depends:
+  default:
+    - os@-python3
+    - s-python3-zipp
+
+config-options:
+  - importlib-resources==$(get-version)

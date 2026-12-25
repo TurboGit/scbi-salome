@@ -1,0 +1,12 @@
+plugin: s-python3-pyparsing
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-pyparsing:[v]
+
+config-options:
+  - pyparsing==$(get-version)

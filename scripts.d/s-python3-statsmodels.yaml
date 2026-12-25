@@ -8,5 +8,15 @@ with-variants:
     packages:
       - os@-python3-statsmodels:[v]
 
+depends:
+  common:
+    - s-python3-numpy
+    - s-python3-scipy
+  default:
+    - os@-python3
+    - s-python3-packaging
+    - s-python3-pandas
+    - s-python3-patsy
+
 config-options:
   - statsmodels==$(get-version)

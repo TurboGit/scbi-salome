@@ -2,19 +2,75 @@
 # (.os-packages.yaml, see "OS dependencies" in the SCBI manual), added to it.
 
 packages:
+  os@-python3-contourpy:
+    dpkg: python3-contourpy
+    rpm: python3-contourpy
+    mgw: mingw-w64-ucrt-x86_64-python-contourpy
+  os@-python3-cycler:
+    dpkg: python3-cycler
+    rpm: python3-cycler
+    mgw: mingw-w64-ucrt-x86_64-python-cycler
+  os@-python3-dateutil:
+    dpkg: python3-dateutil
+    rpm: python3-dateutil
+    mgw: mingw-w64-ucrt-x86_64-python-dateutil
+  os@-python3-dill:
+    dpkg: python3-dill
+    rpm: python3-dill
+    mgw: mingw-w64-ucrt-x86_64-python-dill
+  os@-python3-fonttools:
+    dpkg: python3-fonttools
+    rpm: python3-fonttools
+    mgw: mingw-w64-ucrt-x86_64-python-fonttools
   os@-python3-future:
     dpkg: python3-future
     rhl: python3-future
     rky: python3-future
     mgw: mingw-w64-ucrt-x86_64-python-future
+  os@-python3-importlib-resources:
+    dpkg: python3-importlib-resources
+    rpm: python3-importlib-resources
+    mgw: mingw-w64-ucrt-x86_64-python-importlib_resources
   os@-python3-jinja2:
     dpkg: python3-jinja2
     rpm: python3-jinja2
     mgw: mingw-w64-ucrt-x86_64-python-jinja
+  os@-python3-kiwisolver:
+    dpkg: python3-kiwisolver
+    rpm: python3-kiwisolver
+    mgw: mingw-w64-ucrt-x86_64-python-kiwisolver
   os@-python3-markupsafe:
     dpkg: python3-markupsafe
     rpm: python3-markupsafe
     mgw: mingw-w64-ucrt-x86_64-python-markupsafe
+  os@-python3-packaging:
+    dpkg: python3-packaging
+    rpm: python3-packaging
+    mgw: mingw-w64-ucrt-x86_64-python-packaging
+  os@-python3-pandas:
+    dpkg: python3-pandas
+    rpm: python3-pandas
+    mgw: mingw-w64-ucrt-x86_64-python-pandas
+  os@-python3-patsy:
+    dpkg: python3-patsy
+    rpm: python3-patsy
+    mgw: mingw-w64-ucrt-x86_64-python-patsy
+  os@-python3-pillow:
+    dpkg: python3-pil
+    rpm: python3-pillow
+    mgw: mingw-w64-ucrt-x86_64-python-pillow
+  os@-python3-pyparsing:
+    dpkg: python3-pyparsing
+    rpm: python3-pyparsing
+    mgw: mingw-w64-ucrt-x86_64-python-pyparsing
+  os@-python3-pytz:
+    dpkg: python3-tz
+    rpm: python3-pytz
+    mgw: mingw-w64-ucrt-x86_64-python-pytz
+  os@-python3-six:
+    dpkg: python3-six
+    rpm: python3-six
+    mgw: mingw-w64-ucrt-x86_64-python-six
   os@-python3-statsmodels:
     dpkg: python3-statsmodels
     rpm: python3-statsmodels

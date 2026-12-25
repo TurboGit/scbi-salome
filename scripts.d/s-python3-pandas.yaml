@@ -1,0 +1,20 @@
+plugin: s-python3-pandas
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-pandas:[v]
+
+depends:
+  common:
+    - s-python3-numpy
+  default:
+    - os@-python3
+    - s-python3-dateutil
+    - s-python3-pytz
+
+config-options:
+  - pandas==$(get-version)

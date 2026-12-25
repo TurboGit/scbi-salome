@@ -1,0 +1,12 @@
+plugin: s-python3-six
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-six:[v]
+
+config-options:
+  - six==$(get-version)

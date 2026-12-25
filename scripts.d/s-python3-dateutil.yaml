@@ -1,0 +1,17 @@
+plugin: s-python3-dateutil
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-dateutil:[v]
+
+depends:
+  default:
+    - os@-python3
+    - s-python3-six
+
+config-options:
+  - python-dateutil==$(get-version)

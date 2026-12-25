@@ -104,6 +104,20 @@ s-python3-sphinx-intl/native
 s-python3-gitpython/auto:3.1.44
 s-python3-pytidylib/auto:0.3.2
 s-python3-smmap/auto:5.0.2
+s-python3-contourpy/auto:1.0.7
+s-python3-cycler/auto:0.10.0
+s-python3-dateutil/auto:2.8.1
+s-python3-dill/auto:0.3.3
+s-python3-fonttools/auto:4.19.1
+s-python3-importlib-resources/auto:5.1.0
+s-python3-kiwisolver/auto:1.3.1
+s-python3-packaging/auto:20.9
+s-python3-pandas/auto:1.1.5
+s-python3-patsy/auto:0.5.1
+s-python3-pillow/auto:8.1.2
+s-python3-pyparsing/auto:2.4.7
+s-python3-pytz/auto:2021.1
+s-python3-six/auto:1.15.0
 
 s-libbatch:V2_6_1
 
@@ -232,6 +246,7 @@ s-coolprop:#6.4.3
 
         s-python3-cftime/auto:1.6.2
         s-python3-importlib-metadata/auto:4.12.0
+        s-python3-importlib-resources:skip  # only needed with Python 3.9
         s-python3-netcdf4/auto:1.6.2
         s-python3-nlopt/auto:2.7.1
         s-python3-numpy/auto:1.24.2
@@ -252,6 +267,7 @@ s-coolprop:#6.4.3
 
         s-python3-cftime/auto:1.6.2
         s-python3-importlib-metadata/auto:4.12.0
+        s-python3-importlib-resources:skip  # only needed with Python 3.9
         s-python3-netcdf4/auto:1.7.2
         s-python3-nlopt/auto:2.7.1
         s-python3-numpy/auto:2.2.4
@@ -272,11 +288,11 @@ s-coolprop:#6.4.3
         s-salome/default:r9-DEV
         s-opencv:#3.2.0       # native pkg is too recent
 
-        s-python3-cftime/auto:1.6.2
+        s-python3-cftime/auto:1.6.4
         s-python3-cython/auto:3.0.12
         s-python3-importlib-metadata/auto:4.12.0
         s-python3-netcdf4/auto:1.7.2
-        s-python3-nlopt/auto:2.7.1
+        s-python3-nlopt/auto:2.9.1
         s-python3-numpy/auto:2.0.2
         s-python3-proj/auto:3.2.1
         s-python3-rich/auto:13.1.0
@@ -293,6 +309,19 @@ s-coolprop:#6.4.3
         s-python3-msgpack/auto:1.0.3
         s-python3-pyperclip/auto:1.9.0
         s-python3-smmap/auto:5.0.0
+
+        # built for numpy 2, and what they need
+        s-python3-matplotlib/auto:3.9.4
+        s-python3-statsmodels/auto:0.14.4
+        s-python3-contourpy/auto:1.3.0
+        s-python3-cycler/auto:0.11.0
+        s-python3-dill/auto:0.3.5.1
+        s-python3-fonttools/auto:4.38.0
+        s-python3-importlib-resources/auto:6.4.4
+        s-python3-kiwisolver/auto:1.4.1
+        s-python3-pandas/auto:2.3.3
+        s-python3-patsy/auto:1.0.1
+        s-python3-pillow/auto:10.0.1
 
         s-cgns:#4.2.0
         s-gdal:#3.7.1

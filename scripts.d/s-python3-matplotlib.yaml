@@ -9,7 +9,20 @@ with-variants:
       - os@-python3-matplotlib:[v]
 
 depends:
-  - s-python3-numpy
+  common:
+    - s-python3-numpy
+  default:
+    - os@-python3
+    - s-python3-contourpy
+    - s-python3-cycler
+    - s-python3-dateutil
+    - s-python3-fonttools
+    #  only needed with Python 3.9
+    - s-python3-importlib-resources
+    - s-python3-kiwisolver
+    - s-python3-packaging
+    - s-python3-pillow
+    - s-python3-pyparsing
 
 config-options:
   - matplotlib==$(get-version)

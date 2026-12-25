@@ -1,0 +1,12 @@
+plugin: s-python3-cycler
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-cycler:[v]
+
+config-options:
+  - cycler==$(get-version)

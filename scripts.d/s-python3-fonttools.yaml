@@ -1,0 +1,12 @@
+plugin: s-python3-fonttools
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-fonttools:[v]
+
+config-options:
+  - fonttools==$(get-version)

@@ -8,5 +8,9 @@ with-variants:
     packages:
       - os@-python3-netcdf4:[v]
 
+depends:
+  - s-python3-numpy
+  - s-python3-cftime
+
 config-options:
   - netcdf4==$(get-version)

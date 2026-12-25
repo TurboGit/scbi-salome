@@ -8,5 +8,8 @@ with-variants:
     packages:
       - os@-python3-cftime:[v]
 
+depends:
+  - s-python3-numpy
+
 config-options:
   - cftime==$(get-version)

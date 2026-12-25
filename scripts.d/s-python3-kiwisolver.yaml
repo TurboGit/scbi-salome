@@ -1,0 +1,12 @@
+plugin: s-python3-kiwisolver
+
+inherit:
+  - from: s-install-python-module
+
+with-variants:
+  native:
+    packages:
+      - os@-python3-kiwisolver:[v]
+
+config-options:
+  - kiwisolver==$(get-version)
