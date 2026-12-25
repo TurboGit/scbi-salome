@@ -62,6 +62,8 @@ env:
 config-options:
   common:
     - -DCMAKE_INSTALL_PREFIX=$PREFIX
+    #  Red Hat family: GNUInstallDirs uses lib64, the environment lib
+    - -DCMAKE_INSTALL_LIBDIR=lib
     - -DCMAKE_BUILD_TYPE=$(get-build-type CMAKE Release)
     - -DPython_EXECUTABLE=$(command-path python$PYTHON_VERSION)
     - -DPython3_EXECUTABLE=$(command-path python$PYTHON_VERSION)
