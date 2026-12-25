@@ -94,7 +94,7 @@ c-mpfr/auto:#4.0.2
 
 s-python3-fmpy:0.3.22
 s-python3-future/auto:1.0.0
-s-python3-markupsafe/auto:2.1.2
+s-python3-markupsafe/auto:2.0.1
 s-python3-jinja2/auto:3.1.2
 s-python3-buildingspy:2.0.0
 s-python3-lark/auto:1.2.2
