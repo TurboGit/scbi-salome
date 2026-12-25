@@ -46,6 +46,8 @@ config-options:
   - -DTTK_ENABLE_EIGEN=ON
   - -DTTK_ENABLE_TORCH=OFF
   - -DCMAKE_INSTALL_LIBDIR:STRING=lib
+  #  Red Hat family: lib64 by default, the environment uses lib
+  - -DTTK_PYTHON_MODULE_DIR:PATH=lib/python$PYTHON_VERSION/site-packages
   - -DBUILD_SHARED_LIBS:BOOL=ON
   - -DTTK_BUILD_STANDALONE_APPS:BOOL=FALSE
   - -DCMAKE_INSTALL_LIBDIR:PATH=lib
