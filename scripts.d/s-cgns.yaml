@@ -38,6 +38,14 @@ env:
 config-options:
   common:
     - -DCMAKE_INSTALL_PREFIX=$PREFIX
+    - -DCGNS_BUILD_SHARED:BOOL=ON
+    - -DCGNS_ENABLE_HDF5:BOOL=ON
+    - -DHDF5_LIBRARY=${HDF5_ROOT_DIR}/lib
+    - -DHDF5_DIR:PATH=${HDF5_ROOT_DIR}/share/cmake/hdf5
+    - -DHDF5_INCLUDE_PATH:PATH=${HDF5_ROOT_DIR}/include
+    - -DHDF5_LIBRARY:FILEPATH=${HDF5_ROOT_DIR}/lib/libhdf5.so
+    - -DHDF5_NEED_ZLIB=ON
+    - -DCGNS_ENABLE_64BIT:BOOL=OFF
     - -DCMAKE_BUILD_TYPE=$(get-build-type CMAKE Release)
   mingw:
     - -GNinja
